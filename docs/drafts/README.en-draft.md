@@ -1,6 +1,8 @@
 <!--
-English draft of main's README.md (main @ 2c612d8, 14 Nov 2026 state).
-Prepared on daily-refinement on 2026-11-25. Not yet applied to main.
+English draft of main's README.md (main @ d87f370, 26 Nov 2026 state).
+Prepared on daily-refinement on 2026-11-25, refreshed to d87f370 on 2026-11-30. Not yet applied to main.
+MLFLOW_PUBLIC_URL is a placeholder for the public MLflow address. The current temporary
+quick-tunnel address changes on every restart; insert the then-valid (ideally stable) URL when applying.
 To apply: copy this file over README.md on main and delete this comment.
 Links are unchanged; several linked docs are still German (see docs/translation-checklist.md).
 -->
@@ -9,6 +11,10 @@ Links are unchanged; several linked docs are still German (see docs/translation-
 **AI Operations · Hochschule Heilbronn · M.Sc. Wirtschaftsinformatik · Winter semester 2026/27**
 
 Media monitoring for native German, English and Japanese news: classify a full text or exactly one HTTP(S) URL as `negative`, `neutral` or `positive`. **The current project state is entirely on `main`.** Earlier studies are kept in the archive.
+
+**[Open MLflow publicly](MLFLOW_PUBLIC_URL/#/experiments)** · [Access and scope](docs/mlflow-presentation.md). The tower machine must keep running for this temporary access.
+
+**Quick links:** [Application](http://127.0.0.1:8000/) · [FastAPI docs](http://127.0.0.1:8000/docs) · **[MLflow and model history](#open-mlflow)**
 
 ## Status · 14 November 2026
 
@@ -58,7 +64,15 @@ All linked files, the current application and its tests are on this main branch.
 `second-path` survives only as a historical development label in run logs and MLflow.
 No branch switch is needed for the presentation.
 
-**Public demo:** not deployed yet. The running application and MLflow are local so far.
+**Additional development study completed:** [32 Qwen LoRA fits on clipping, AdamW weight decay, learning rate and warmup](reports/optimizer_ablation/README.md). On the original fold 0, averaged over the studied parameter range, the clipping effect was +1.75 F1 percentage points; language, seed and interaction effects are in the [final interpretation](reports/optimizer_ablation/interpretation-v1.md). All 32 fits and MLflow records are verified. The final test evaluation and serving selection stay unchanged.
+
+**New candidate version:** [Qwen LoRA from the optimizer ablation](reports/optimizer_candidate/README.md), a fresh fit on all 240 train articles with clipping 1.0, learning rate 0.00005, no warmup and no weight decay. Optional API alias `article_qwen_lora_optimizer_v1`; own model ID and MLflow history. An independent quality comparison is still pending. The existing API default model stays selected.
+
+**Extended validation completed:** [27 paired evaluations over three folds and three seeds](reports/optimizer_validation/README.md). The new recipe reaches a mean DE/EN OOF score of **0.7310 vs. 0.7483** for the existing recipe (−1.73 F1 percentage points). Clipping alone in the new recipe gives −0.61 points; the conditional 95% interval includes zero. **No supported advantage; the existing API default stays selected.** All 27 records and the 2000 group bootstrap draws were recomputed separately. No new final test evaluation.
+
+**Clipping comparison completed:** [30 complete pairs / 60 distinct fits](reports/clipping_control/README.md), including seven new no-clipping counterpart runs and 53 exactly matching existing fits. Within each pair only the clipping setting differs. On the mean DE/EN OOF headline score, with minus without clipping gives **+0.32 F1 percentage points [−2.13; +2.61]** for the existing recipe and **−0.61 [−3.43; +1.75]** for the new recipe. Both conditional 95% intervals include zero: **no robust positive quality evidence for clipping, no model change.** All 60 fits and both group bootstrap analyses were recomputed independently. [Evidence in MLflow · experiment 5](MLFLOW_PUBLIC_URL/#/experiments/5).
+
+**Public application:** not deployed yet. [MLflow is publicly reachable](docs/mlflow-presentation.md) and shows the local original instance directly.
 Free hosting without the tower machine is a separate, still open deployment task; a GitHub
 Page alone does not run the model. [Hosting status and free options](docs/public-hosting.md).
 
@@ -88,7 +102,7 @@ nvidia-smi
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-Check for an existing listener and do not start a second service. [Local app](http://127.0.0.1:8000/) · [API docs](http://127.0.0.1:8000/docs) · [MLflow](http://127.0.0.1:5000/). `127.0.0.1` is reachable locally only; no public deployment is claimed.
+Check for an existing listener and do not start a second service. [Local app](http://127.0.0.1:8000/) · [API docs](http://127.0.0.1:8000/docs) · [MLflow](http://127.0.0.1:5000/). The `127.0.0.1` links are local; public MLflow access is described in the next section.
 
 ```bash
 curl -s http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{"text":"Das Unternehmen meldet einen Gewinneinbruch."}'
@@ -100,9 +114,29 @@ Full-article Qwen rejects inputs over 4096 article tokens and does not cut anyth
 
 Model-independent URL fetching with `full-article-v5`, without silent character truncation. Private addresses, redirects, robots disallows and detected login/paywall pages stay blocked. 422/403/502/503 and optional `X-Article-Error` diagnostics are kept. Broken or changed publisher layouts can still fail; pasting the text is always possible.
 
+## Open MLflow
+
+**[Public original view · no local install](MLFLOW_PUBLIC_URL/#/experiments)** · [New model run](MLFLOW_PUBLIC_URL/#/experiments/3/runs/5230309ca351479980869ef61fc239f0) · [Scope and availability](docs/mlflow-presentation.md).
+
+The following links also open the local original instance:
+
+- **[MLflow home](http://127.0.0.1:5000/)**.
+- [32-fit optimizer study · experiment 2](http://127.0.0.1:5000/#/experiments/2).
+- **[New model run · optimizer candidate](http://127.0.0.1:5000/#/experiments/3/runs/5230309ca351479980869ef61fc239f0)** · [all candidate runs · experiment 3](http://127.0.0.1:5000/#/experiments/3).
+
+These links open the local MLflow instance. `127.0.0.1` always means the
+machine the browser runs on. GitHub hosts neither MLflow nor its local
+database, so another device gets no access to the tower this way.
+The public access linked above forwards read-only requests directly to this original instance: same experiments, run IDs, times, parameters, metrics and artefacts. There is no separate results database.
+
+Without a running MLflow, the [32-fit records](reports/optimizer_ablation/README.md)
+and the [model card with training records](reports/optimizer_candidate/README.md)
+can be read directly on GitHub. They contain configurations, metrics, hashes and
+MLflow run IDs, not a public live database.
+
 ## Verification and reproduction
 
-**189 offline tests pass**; synthetic GPU/HTTP checks of all four models in DE/EN/JA, Japanese sentence offsets, context limits and a browser check are documented separately. No test texts were re-classified for this. See the [verification record for the source catalogue and review view](reports/data-review/verification-v1.json) and the [original study verification record](reports/next_stage/verification-final-v1.json).
+**212 offline tests pass**; synthetic GPU/HTTP checks of all four models in DE/EN/JA, Japanese sentence offsets, context limits and a browser check are documented separately. No test texts were re-classified for this. See the [verification record for the source catalogue and review view](reports/data-review/verification-v1.json) and the [original study verification record](reports/next_stage/verification-final-v1.json).
 
 ```bash
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python -m pytest -q -p no:cacheprovider

@@ -10,7 +10,7 @@ Method: files ranked by count of common German function words (heuristic, `git s
 ## A. Prose docs (translate by hand)
 
 Priority 1, examiner reads these first:
-- [ ] `README.md` (43) — draft ready: `docs/drafts/README.en-draft.md` (based on 2c612d8; outdated since main d87f370 added MLflow/optimizer/clipping sections)
+- [ ] `README.md` (43) — draft ready: `docs/drafts/README.en-draft.md` (refreshed to d87f370 on 30 Nov; public MLflow URL as placeholder)
 - [ ] `docs/project-overview.md` (31) — draft ready: `docs/drafts/project-overview.en-draft.md`
 - [ ] `docs/presentation-guide.md` (25) — draft ready: `docs/drafts/presentation-guide.en-draft.md` (based on d87f370)
 - [ ] `docs/reproduce-full-article.md` (55)
@@ -18,7 +18,7 @@ Priority 1, examiner reads these first:
 - [ ] `docs/repository-structure.md` (39)
 - [ ] `docs/README.md` (12)
 - [ ] `docs/mlflow-presentation.md` (new on main, 26 Nov)
-- [ ] `reports/clipping_control/README.md` + `interpretation-v1.md` (new, 26 Nov; contains the professor quote)
+- [ ] `reports/clipping_control/README.md` + `interpretation-v1.md` (new, 26 Nov; contains the professor quote) — `interpretation-v1.md` draft ready: `docs/drafts/clipping-interpretation.en-draft.md` (based on d87f370); README still open
 - [ ] `reports/optimizer_validation/README.md` (new, 26 Nov)
 - [ ] `reports/optimizer_ablation/README.md`, `reports/optimizer_candidate/README.md` + `model-card-v1.md` (new, 26 Nov)
 
