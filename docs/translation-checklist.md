@@ -1,6 +1,6 @@
 # Translation Checklist for `main` (German → English)
 
-Status: draft, 2026-11-24, updated 2026-12-03. Based on `origin/main` at `2c612d8`; new files from `d87f370` added.
+Status: draft, 2026-11-24, updated 2026-12-04. Based on `origin/main` at `2c612d8`; new files from `d87f370` added.
 Nothing translated yet. Waiting for Teo's OK (and coordination with Nick, who owns most of these files).
 
 Rule: translate originals in place, no parallel English copies. German example sentences for model tests, German article titles/quotes in data, and official institution names stay.
@@ -14,14 +14,14 @@ Priority 1, examiner reads these first:
 - [ ] `docs/project-overview.md` (31) — draft ready: `docs/drafts/project-overview.en-draft.md`
 - [ ] `docs/presentation-guide.md` (25) — draft ready: `docs/drafts/presentation-guide.en-draft.md` (based on d87f370)
 - [ ] `docs/reproduce-full-article.md` (55) — draft ready: `docs/drafts/reproduce-full-article.en-draft.md` (based on d87f370)
-- [ ] `docs/next-stage.md` (171)
+- [ ] `docs/next-stage.md` (171) — part 1 draft ready (lines 1–148): `docs/drafts/next-stage-part1.en-draft.md`; part 2 (lines 149–277) open
 - [ ] `docs/repository-structure.md` (39) — draft ready: `docs/drafts/repository-structure.en-draft.md` (based on d87f370)
 - [ ] `docs/README.md` (12) — draft ready: `docs/drafts/docs-readme.en-draft.md` (based on d87f370)
 - [ ] `docs/mlflow-presentation.md` (new on main, 26 Nov) — draft ready: `docs/drafts/mlflow-presentation.en-draft.md` (based on d87f370; public MLflow URL as placeholder)
 - [ ] `reports/clipping_control/README.md` + `interpretation-v1.md` (new, 26 Nov; contains the professor quote) — both drafts ready: `docs/drafts/clipping-control-readme.en-draft.md` and `docs/drafts/clipping-interpretation.en-draft.md` (based on d87f370)
 - [ ] `reports/optimizer_validation/README.md` (new, 26 Nov) — draft ready: `docs/drafts/optimizer-validation-readme.en-draft.md` (based on d87f370; public MLflow URL as placeholder)
 - [ ] `reports/optimizer_candidate/README.md` + `model-card-v1.md` (new, 26 Nov) — both drafts ready: `docs/drafts/optimizer-candidate-readme.en-draft.md` and `docs/drafts/optimizer-candidate-model-card.en-draft.md` (based on d87f370)
-- [ ] `reports/optimizer_ablation/README.md` (new, 26 Nov)
+- [ ] `reports/optimizer_ablation/README.md` (new, 26 Nov) — draft ready: `docs/drafts/optimizer-ablation-readme.en-draft.md` (based on d87f370)
 
 Priority 2:
 - [ ] `CONTRIBUTING.md` (28)
