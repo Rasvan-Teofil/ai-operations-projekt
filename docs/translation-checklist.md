@@ -1,6 +1,6 @@
 # Translation Checklist for `main` (German → English)
 
-Status: draft, 2026-11-24, updated 2026-12-04. Based on `origin/main` at `2c612d8`; new files from `d87f370` added.
+Status: draft, 2026-11-24, updated 2026-12-07. Based on `origin/main` at `2c612d8`; new files from `d87f370` added.
 Nothing translated yet. Waiting for Teo's OK (and coordination with Nick, who owns most of these files).
 
 Rule: translate originals in place, no parallel English copies. German example sentences for model tests, German article titles/quotes in data, and official institution names stay.
@@ -14,7 +14,7 @@ Priority 1, examiner reads these first:
 - [ ] `docs/project-overview.md` (31) — draft ready: `docs/drafts/project-overview.en-draft.md`
 - [ ] `docs/presentation-guide.md` (25) — draft ready: `docs/drafts/presentation-guide.en-draft.md` (based on d87f370)
 - [ ] `docs/reproduce-full-article.md` (55) — draft ready: `docs/drafts/reproduce-full-article.en-draft.md` (based on d87f370)
-- [ ] `docs/next-stage.md` (171) — part 1 draft ready (lines 1–148): `docs/drafts/next-stage-part1.en-draft.md`; part 2 (lines 149–277) open
+- [ ] `docs/next-stage.md` (171) — both drafts ready: `docs/drafts/next-stage-part1.en-draft.md` (lines 1–148) and `docs/drafts/next-stage-part2.en-draft.md` (lines 149–277)
 - [ ] `docs/repository-structure.md` (39) — draft ready: `docs/drafts/repository-structure.en-draft.md` (based on d87f370)
 - [ ] `docs/README.md` (12) — draft ready: `docs/drafts/docs-readme.en-draft.md` (based on d87f370)
 - [ ] `docs/mlflow-presentation.md` (new on main, 26 Nov) — draft ready: `docs/drafts/mlflow-presentation.en-draft.md` (based on d87f370; public MLflow URL as placeholder)
@@ -24,10 +24,10 @@ Priority 1, examiner reads these first:
 - [ ] `reports/optimizer_ablation/README.md` (new, 26 Nov) — draft ready: `docs/drafts/optimizer-ablation-readme.en-draft.md` (based on d87f370)
 
 Priority 2:
-- [ ] `CONTRIBUTING.md` (28)
+- [ ] `CONTRIBUTING.md` (28) — draft ready: `docs/drafts/contributing.en-draft.md` (based on d87f370)
 - [ ] `docs/public-hosting.md` (32)
 - [ ] `docs/languages/japanese.md` (31)
-- [ ] `data/README.md` (18)
+- [ ] `data/README.md` (18) — draft ready: `docs/drafts/data-readme.en-draft.md` (based on d87f370; links to generated German `docs/data/*` pages, see section B)
 - [ ] `src/README.md` (10)
 - [ ] `reports/README.md` (8)
 - [ ] `reports/next_stage/README.md` (4)
