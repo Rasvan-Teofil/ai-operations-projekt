@@ -1,6 +1,6 @@
 # Translation Checklist for `main` (German → English)
 
-Status: draft, 2026-11-24, updated 2026-12-07. Based on `origin/main` at `2c612d8`; new files from `d87f370` added.
+Status: draft, 2026-11-24, updated 2026-12-08. Based on `origin/main` at `2c612d8`; new files from `d87f370` added.
 Nothing translated yet. Waiting for Teo's OK (and coordination with Nick, who owns most of these files).
 
 Rule: translate originals in place, no parallel English copies. German example sentences for model tests, German article titles/quotes in data, and official institution names stay.
@@ -25,13 +25,13 @@ Priority 1, examiner reads these first:
 
 Priority 2:
 - [ ] `CONTRIBUTING.md` (28) — draft ready: `docs/drafts/contributing.en-draft.md` (based on d87f370)
-- [ ] `docs/public-hosting.md` (32)
+- [ ] `docs/public-hosting.md` (32) — draft ready: `docs/drafts/public-hosting.en-draft.md` (based on d87f370)
 - [ ] `docs/languages/japanese.md` (31)
 - [ ] `data/README.md` (18) — draft ready: `docs/drafts/data-readme.en-draft.md` (based on d87f370; links to generated German `docs/data/*` pages, see section B)
-- [ ] `src/README.md` (10)
-- [ ] `reports/README.md` (8)
-- [ ] `reports/next_stage/README.md` (4)
-- [ ] `requirements/README.md` (6)
+- [ ] `src/README.md` (10) — draft ready: `docs/drafts/src-readme.en-draft.md` (based on d87f370)
+- [ ] `reports/README.md` (8) — draft ready: `docs/drafts/reports-readme.en-draft.md` (based on d87f370)
+- [ ] `reports/next_stage/README.md` (4) — draft ready: `docs/drafts/next-stage-reports-readme.en-draft.md` (based on d87f370)
+- [ ] `requirements/README.md` (6) — draft ready: `docs/drafts/requirements-readme.en-draft.md` (based on d87f370)
 
 Archive (low priority, could stay German with a one-line English note on top):
 - [ ] `docs/archive/next-stage-before-final-release.md` (66)
