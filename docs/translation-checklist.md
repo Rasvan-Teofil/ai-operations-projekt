@@ -26,14 +26,14 @@ Priority 1, examiner reads these first:
 Priority 2:
 - [ ] `CONTRIBUTING.md` (28) — draft ready: `docs/drafts/contributing.en-draft.md` (based on d87f370)
 - [ ] `docs/public-hosting.md` (32) — draft ready: `docs/drafts/public-hosting.en-draft.md` (based on d87f370)
-- [ ] `docs/languages/japanese.md` (31)
+- [ ] `docs/languages/japanese.md` (31) — draft ready: `docs/drafts/japanese.en-draft.md` (based on d87f370)
 - [ ] `data/README.md` (18) — draft ready: `docs/drafts/data-readme.en-draft.md` (based on d87f370; links to generated German `docs/data/*` pages, see section B)
 - [ ] `src/README.md` (10) — draft ready: `docs/drafts/src-readme.en-draft.md` (based on d87f370)
 - [ ] `reports/README.md` (8) — draft ready: `docs/drafts/reports-readme.en-draft.md` (based on d87f370)
 - [ ] `reports/next_stage/README.md` (4) — draft ready: `docs/drafts/next-stage-reports-readme.en-draft.md` (based on d87f370)
 - [ ] `requirements/README.md` (6) — draft ready: `docs/drafts/requirements-readme.en-draft.md` (based on d87f370)
 
-Archive (low priority, could stay German with a one-line English note on top):
+Archive (low priority, stays German with a one-line English note on top; notes drafted in `docs/drafts/archive-notes.en-draft.md`, 2026-12-09):
 - [ ] `docs/archive/next-stage-before-final-release.md` (66)
 - [ ] `docs/archive/project-history-through-v5.md` (61)
 - [ ] `docs/archive/main-before-full-article/README.md` (14)
