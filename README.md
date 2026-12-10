@@ -6,7 +6,7 @@ Medienbeobachtung für native deutsche, englische und japanische Nachrichten: vo
 
 **[MLflow öffentlich öffnen](https://aquarium-markers-messaging-specialists.trycloudflare.com/#/experiments)** · [Zugänge und Einordnung](docs/mlflow-presentation.md). Der Tower muss für diesen vorübergehenden Zugang weiterlaufen.
 
-**Schnellzugriff:** [Anwendung](http://127.0.0.1:8000/) · [FastAPI-Dokumentation](http://127.0.0.1:8000/docs) · **[MLflow und Modellhistorie](#mlflow-öffnen)**
+**Schnellzugriff:** **[Live-Frontend](https://sept-struggle-items-quest.trycloudflare.com/)** · [Anwendung auf dem Tower](http://127.0.0.1:8000/) · [FastAPI-Dokumentation](http://127.0.0.1:8000/docs) · **[MLflow und Modellhistorie](#mlflow-öffnen)**
 
 ## Stand · 14. November 2026
 
@@ -65,7 +65,7 @@ Messprotokollen und MLflow erhalten. Für die Präsentation ist kein Branchwechs
 
 **Clipping-Vergleich abgeschlossen:** [30 vollständige Paare / 60 verschiedene Fits](reports/clipping_control/README.md), darunter sieben neue Ohne-Clipping-Gegenläufe und 53 exakt passende vorhandene Fits. Innerhalb jedes Paars unterscheiden sich ausschließlich die Clipping-Einstellungen. Im mittleren DE/EN-OOF-Hauptwert ergibt mit minus ohne Clipping beim bisherigen Rezept **+0,32 F1-Prozentpunkte [−2,13; +2,61]**, beim neuen Rezept **−0,61 [−3,43; +1,75]**. Beide bedingten 95%-Intervalle umfassen null: **kein robuster positiver Qualitätsnachweis für Clipping, kein Modellwechsel.** Alle 60 Fits und beide Gruppen-Bootstrap-Auswertungen sind unabhängig nachgerechnet. [Nachweise in MLflow · Experiment 5](https://aquarium-markers-messaging-specialists.trycloudflare.com/#/experiments/5).
 
-**Öffentliche Anwendung:** noch nicht bereitgestellt. [MLflow ist öffentlich erreichbar](docs/mlflow-presentation.md) und zeigt direkt die lokale Originalinstanz. Kostenloses Hosting ohne Tower ist eine separate, noch offene
+**Öffentliche Anwendung:** [Live-Demo auf dem QNN-Tower](https://sept-struggle-items-quest.trycloudflare.com/) mit MiniLM auf der CPU. Die Demo ist erreichbar, solange der Tower und sein Cloudflare-Tunnel laufen. [MLflow ist öffentlich erreichbar](docs/mlflow-presentation.md) und zeigt direkt die lokale Originalinstanz. Kostenloses Hosting ohne Tower ist eine separate, noch offene
 Bereitstellungsaufgabe; eine GitHub-Seite allein führt das Modell nicht aus.
 [Hostingstand und kostenfreie Optionen](docs/public-hosting.md).
 
