@@ -1,6 +1,6 @@
 # Translation Checklist for `main` (German → English)
 
-Status: draft, 2026-11-24, updated 2026-12-08. Based on `origin/main` at `2c612d8`; new files from `d87f370` added.
+Status: draft, 2026-11-24, updated 2026-12-10. Based on `origin/main` at `2c612d8`; new files from `d87f370` added.
 Nothing translated yet. Waiting for Teo's OK (and coordination with Nick, who owns most of these files).
 
 Rule: translate originals in place, no parallel English copies. German example sentences for model tests, German article titles/quotes in data, and official institution names stay.
@@ -40,15 +40,16 @@ Archive (low priority, stays German with a one-line English note on top; notes d
 
 ## B. Generated files (translate the generator strings, then regenerate)
 
-Do not edit the output by hand, it would be overwritten.
+Do not edit the output by hand, it would be overwritten. Line-by-line work list: `docs/drafts/generator-german-strings.md` (2026-12-10).
 
 | Generator | German outputs |
 |---|---|
 | `scripts/build_source_catalog.py` (37) | `docs/data/README.md`, `docs/data/{version}-{language}.md` (e.g. `v4-de.md` 164, `test-de.md` 144, `v3-de.md` 89, `v5-de.md` 68, `train-de.md` 45, `excluded-test.md` 50, `project-review.md` 24; the `-en`/`-ja` pages share the same German template text) |
+| `src/studies/clipping_control/runner.py` (new) | `reports/clipping_control/README.md` (hand draft exists, use it as source text for the generator strings) |
 | `src/development_report.py` (28) | `reports/development/branch_comparison.md` (20), `reports/development/development.md` (8) |
 | `src/next_stage_report.py` (11) | `reports/next_stage/development-summary.md` (11) |
 | `src/next_stage_test_report.py` (8) | `reports/next_stage/comparison-v1.md` (10), parts of `error-analysis-v1.json` |
-| unclear, check | `reports/next_stage/model-cards-v1.md` (15), `reports/model_comparison.md` (7) |
+| no live generator on main (translate by hand) | `reports/next_stage/model-cards-v1.md` (15), `reports/model_comparison.md` (7) |
 
 Check after regeneration: metrics and hashes unchanged (`git diff --stat` only text lines), tests pass (`pytest`).
 
