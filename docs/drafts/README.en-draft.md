@@ -1,6 +1,7 @@
 <!--
 English draft of main's README.md (main @ d87f370, 26 Nov 2026 state).
-Prepared on daily-refinement on 2026-11-25, refreshed to d87f370 on 2026-11-30. Not yet applied to main.
+Prepared on daily-refinement on 2026-11-25, refreshed to d87f370 on 2026-11-30, live-demo link from 854929c added on 2026-12-11. Not yet applied to main.
+DEMO_PUBLIC_URL is a placeholder for the public demo address (temporary quick tunnel, same caveat as MLflow).
 MLFLOW_PUBLIC_URL is a placeholder for the public MLflow address. The current temporary
 quick-tunnel address changes on every restart; insert the then-valid (ideally stable) URL when applying.
 To apply: copy this file over README.md on main and delete this comment.
@@ -14,7 +15,7 @@ Media monitoring for native German, English and Japanese news: classify a full t
 
 **[Open MLflow publicly](MLFLOW_PUBLIC_URL/#/experiments)** · [Access and scope](docs/mlflow-presentation.md). The tower machine must keep running for this temporary access.
 
-**Quick links:** [Application](http://127.0.0.1:8000/) · [FastAPI docs](http://127.0.0.1:8000/docs) · **[MLflow and model history](#open-mlflow)**
+**Quick links:** **[Live frontend](DEMO_PUBLIC_URL)** · [Application on the tower](http://127.0.0.1:8000/) · [FastAPI docs](http://127.0.0.1:8000/docs) · **[MLflow and model history](#open-mlflow)**
 
 ## Status · 14 November 2026
 
@@ -72,7 +73,7 @@ No branch switch is needed for the presentation.
 
 **Clipping comparison completed:** [30 complete pairs / 60 distinct fits](reports/clipping_control/README.md), including seven new no-clipping counterpart runs and 53 exactly matching existing fits. Within each pair only the clipping setting differs. On the mean DE/EN OOF headline score, with minus without clipping gives **+0.32 F1 percentage points [−2.13; +2.61]** for the existing recipe and **−0.61 [−3.43; +1.75]** for the new recipe. Both conditional 95% intervals include zero: **no robust positive quality evidence for clipping, no model change.** All 60 fits and both group bootstrap analyses were recomputed independently. [Evidence in MLflow · experiment 5](MLFLOW_PUBLIC_URL/#/experiments/5).
 
-**Public application:** not deployed yet. [MLflow is publicly reachable](docs/mlflow-presentation.md) and shows the local original instance directly.
+**Public application:** [Live demo on the QNN tower](DEMO_PUBLIC_URL) with MiniLM on CPU. The demo is reachable while the tower and its Cloudflare tunnel are running. [MLflow is publicly reachable](docs/mlflow-presentation.md) and shows the local original instance directly.
 Free hosting without the tower machine is a separate, still open deployment task; a GitHub
 Page alone does not run the model. [Hosting status and free options](docs/public-hosting.md).
 

@@ -1,6 +1,6 @@
 # Translation Checklist for `main` (German → English)
 
-Status: draft, 2026-11-24, updated 2026-12-10. Based on `origin/main` at `2c612d8`; new files from `d87f370` added.
+Status: draft, 2026-11-24, updated 2026-12-11. Based on `origin/main` at `2c612d8`; new files from `d87f370` added.
 Nothing translated yet. Waiting for Teo's OK (and coordination with Nick, who owns most of these files).
 
 Rule: translate originals in place, no parallel English copies. German example sentences for model tests, German article titles/quotes in data, and official institution names stay.
@@ -10,7 +10,7 @@ Method: files ranked by count of common German function words (heuristic, `git s
 ## A. Prose docs (translate by hand)
 
 Priority 1, examiner reads these first:
-- [ ] `README.md` (43) — draft ready: `docs/drafts/README.en-draft.md` (refreshed to d87f370 on 30 Nov; public MLflow URL as placeholder)
+- [ ] `README.md` (43) — draft ready: `docs/drafts/README.en-draft.md` (refreshed to d87f370 on 30 Nov, live-demo link from 854929c added 11 Dec; public MLflow and demo URLs as placeholders)
 - [ ] `docs/project-overview.md` (31) — draft ready: `docs/drafts/project-overview.en-draft.md`
 - [ ] `docs/presentation-guide.md` (25) — draft ready: `docs/drafts/presentation-guide.en-draft.md` (based on d87f370)
 - [ ] `docs/reproduce-full-article.md` (55) — draft ready: `docs/drafts/reproduce-full-article.en-draft.md` (based on d87f370)
@@ -22,6 +22,7 @@ Priority 1, examiner reads these first:
 - [ ] `reports/optimizer_validation/README.md` (new, 26 Nov) — draft ready: `docs/drafts/optimizer-validation-readme.en-draft.md` (based on d87f370; public MLflow URL as placeholder)
 - [ ] `reports/optimizer_candidate/README.md` + `model-card-v1.md` (new, 26 Nov) — both drafts ready: `docs/drafts/optimizer-candidate-readme.en-draft.md` and `docs/drafts/optimizer-candidate-model-card.en-draft.md` (based on d87f370)
 - [ ] `reports/optimizer_ablation/README.md` (new, 26 Nov) — draft ready: `docs/drafts/optimizer-ablation-readme.en-draft.md` (based on d87f370)
+- [ ] `docs/course-completion-audit.md` (already English, outdated 14 Nov state) — update draft: `docs/drafts/course-completion-audit.en-draft.md` (11 Dec; checks to re-run on Nick's machine)
 
 Priority 2:
 - [ ] `CONTRIBUTING.md` (28) — draft ready: `docs/drafts/contributing.en-draft.md` (based on d87f370)
