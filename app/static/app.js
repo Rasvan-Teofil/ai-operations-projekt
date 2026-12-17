@@ -1,5 +1,24 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
+function apiBase() {
+  return String(window.SENTIMENT_API_BASE || '').replace(/\/$/, '');
+}
+function apiUrl(path) {
+  return apiBase() + (path.startsWith('/') ? path : '/' + path);
+}
+function retargetApiLinks() {
+  const base = apiBase();
+  if (!base) return;
+  const roots = ['/comparison', '/project', '/licenses', '/docs', '/health', '/predict', '/analyze', '/models'];
+  const isApiPath = (pathname) => roots.some((root) => pathname === root || pathname.startsWith(root + '/') || pathname.startsWith(root + '.'));
+  for (const el of document.querySelectorAll('a[href], img[src]')) {
+    const attr = el.tagName === 'IMG' ? 'src' : 'href';
+    const value = el.getAttribute(attr);
+    if (!value || /^[a-z][a-z0-9+.-]*:/i.test(value) || value.startsWith('#') || value.startsWith('/static') || value.startsWith('/api/')) continue;
+    const pathname = value.split('#')[0].split('?')[0];
+    if (isApiPath(pathname)) el.setAttribute(attr, base + value);
+  }
+}
 const labels = ['negative', 'neutral', 'positive'];
 const languageNames = {de: 'German', en: 'English', ja: 'Japanese', und: 'Not identified'};
 const names = {minilm_v2:'MiniLM v2 · fine-tuned', linearsvc_v2:'LinearSVC v2 · reconstructed', qwen3_4b:'Qwen3 4B · local zero-shot'};
@@ -96,7 +115,7 @@ $('article-file').addEventListener('change', () => {
 
 async function checkHealth() {
   try {
-    const response = await fetch('/health' + modelQuery(), {cache: 'no-store'});
+    const response = await fetch(apiUrl('/health') + modelQuery(), {cache: 'no-store'});
     if (!response.ok) throw new Error('Health request failed');
     const health = await response.json();
     const ready = health.model_loaded ? 'Model ready' : health.model_available ? 'Model will load on the first analysis' : 'Model unavailable';
@@ -152,7 +171,7 @@ async function runPrediction(endpoint) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 90000);
   try {
-    const response = await fetch(endpoint + modelQuery(), {
+    const response = await fetch(apiUrl(endpoint) + modelQuery(), {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({[source]: value}),
@@ -372,7 +391,7 @@ async function analyzeBatch(texts, truncated) {
   try {
     for (const text of texts) {
       const started = performance.now();
-      const response = await fetch('/predict' + modelQuery(), {
+      const response = await fetch(apiUrl('/predict') + modelQuery(), {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({text: text.slice(0, 20000)})
@@ -402,7 +421,7 @@ async function analyzeBatch(texts, truncated) {
 
 async function comparison() {
   try {
-    const response = await fetch('/comparison', {cache: 'no-store'});
+    const response = await fetch(apiUrl('/comparison'), {cache: 'no-store'});
     if (!response.ok) throw new Error('Recorded comparison is unavailable.');
     const data = await response.json();
     $('selected-model').textContent = `Selected by the recorded benchmark: ${names[data.selected] || data.selected}.`;
@@ -421,7 +440,7 @@ async function comparison() {
 }
 async function loadModels() {
   try {
-    const response = await fetch('/models');
+    const response = await fetch(apiUrl('/models'));
     if (!response.ok) throw new Error('Model list unavailable');
     const data = await response.json();
     modelRecords = data.models;
@@ -455,7 +474,7 @@ async function loadModels() {
 }
 async function newsComparison() {
   try {
-    const response = await fetch('/comparison/news-v3', {cache: 'no-store'});
+    const response = await fetch(apiUrl('/comparison/news-v3'), {cache: 'no-store'});
     if (!response.ok) throw new Error('AI news pilot results unavailable.');
     const data = await response.json();
     $('news-status').textContent = `${data.test_rows} historical shared test texts · Project-reviewed references.`;
@@ -474,7 +493,7 @@ async function newsComparison() {
 }
 async function expandedComparison() {
   try {
-    const response = await fetch('/comparison/news-v4', {cache: 'no-store'});
+    const response = await fetch(apiUrl('/comparison/news-v4'), {cache: 'no-store'});
     if (!response.ok) throw new Error('Expanded data results unavailable.');
     const data = await response.json();
     const winner = data.results.find((row) => row.model === data.descriptive_leader);
@@ -494,7 +513,7 @@ async function expandedComparison() {
 }
 async function llmComparison() {
   try {
-    const response = await fetch('/comparison/news-v5', {cache: 'no-store'});
+    const response = await fetch(apiUrl('/comparison/news-v5'), {cache: 'no-store'});
     if (!response.ok) throw new Error('Matched-task LLM results unavailable.');
     const data = await response.json();
     const chosen = data.results.find((row) => row.model === data.descriptive_leader);
@@ -521,7 +540,7 @@ async function llmComparison() {
 }
 async function fullArticleDevelopment() {
   try {
-    const response = await fetch('/comparison/full-article-development', {cache: 'no-store'});
+    const response = await fetch(apiUrl('/comparison/full-article-development'), {cache: 'no-store'});
     if (!response.ok) throw new Error('Full-article development results are unavailable.');
     const data = await response.json();
     const zero = data.out_of_fold.find((row) => row.model === 'qwen-zero');
@@ -534,7 +553,7 @@ async function fullArticleDevelopment() {
 }
 async function fullArticleComparison() {
   try {
-    const response = await fetch('/comparison/full-article', {cache: 'no-store'});
+    const response = await fetch(apiUrl('/comparison/full-article'), {cache: 'no-store'});
     if (!response.ok) throw new Error('Full-article final comparison is unavailable.');
     const data = await response.json();
     const display = {frozen128: 'Frozen MiniLM + head', minilm128: 'Own MiniLM fine-tuning', 'qwen-zero': 'Qwen news rubric', 'qwen-lora': 'Own Qwen LoRA'};
@@ -556,6 +575,7 @@ async function fullArticleComparison() {
     $('final-interpretation').textContent = `The preselected LoRA scores ${selected.primary_score.toFixed(4)} equal-weight DE/EN macro-F1 against the fixed references, subsequently checked by the project owner. The review does not change the recorded scores or establish 95% accuracy. Warm latency includes tokenization and complete-article inference, with model loading and URL fetching excluded. Model size includes Qwen base weights and adapter.`;
   } catch (error) { $('final-status').textContent = error.message; $('final-chart').hidden = true; }
 }
+retargetApiLinks();
 updateCount();
 checkHealth();
 loadModels();

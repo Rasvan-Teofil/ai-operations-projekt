@@ -30,6 +30,7 @@ ai-operations-projekt/
 ├── docs/                     # Methoden, Reproduktion, Vorführungsweg und Archiv
 ├── licenses/                 # Inventar, exakte Lizenztexte und Attribution
 ├── scripts/                  # Wartungswerkzeuge, keine Modellimplementierungen
+├── deploy/                   # Optional free hosting (Vercel + HF Space); not a study
 └── .github/                  # CI und Reviewvorlage
 ```
 
@@ -71,6 +72,8 @@ Alle Verschiebungen stehen mit Byte-Hashes im
 [Ablagenachweis](../reports/next_stage/repository-reorganization-v1.json).
 
 ## Pflege
+
+`deploy/` is an allowlisted add-on for the free Vercel and Hugging Face demo. It is not part of the lecture study layout, and nothing from `app/`, `src/`, `reports/`, or `tests/` was moved into it.
 
 Vor einem Commit `python scripts/check_layout.py` und die passenden Tests
 ausführen. Für eine neue Studie einen neuen Namensraum unter Code, Reports,

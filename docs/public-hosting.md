@@ -1,5 +1,7 @@
 # Öffentliches Hosting ohne Tower
 
+**Update:** a separate, optional hosting path now lives in [deploy/README.md](../deploy/README.md). It serves this CPU MiniLM demo on a free Hugging Face Docker Space and Vercel. It does not change the frozen measurements, and it does not make Qwen LoRA the hosted model. The notes below are the earlier hosting review.
+
 **Stand: 12. November 2026. Budget: 0 €. Noch keine öffentliche Deployment-URL.**
 
 Ziel ist eine öffentliche Webseite für Lehrende und andere Besucher. Ein Browser

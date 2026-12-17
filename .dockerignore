@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+models
+data
+mlruns
+runtime
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+deploy/vercel/public

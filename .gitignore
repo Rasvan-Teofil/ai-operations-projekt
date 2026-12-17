@@ -24,3 +24,6 @@ runtime/
 
 # Keep model placement guidance, never the local weights.
 !models/README.md
+
+# Vercel build output. The source UI stays in app/static.
+deploy/vercel/public/

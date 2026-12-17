@@ -7,7 +7,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = {'README.md', 'CONTRIBUTING.md', 'requirements.txt', 'pytest.ini',
               '.gitignore', '.gitattributes', '.dockerignore', 'Dockerfile', 'docker-compose.yml'}
-ROOT_DIRS = {'.github', 'app', 'data', 'docs', 'licenses', 'models', 'notebooks',
+ROOT_DIRS = {'.github', 'app', 'data', 'deploy', 'docs', 'licenses', 'models', 'notebooks',
              'reports', 'requirements', 'scripts', 'src', 'tests'}
 
 
