@@ -4,25 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Article sentiment · HHN AI Operations</title>
-  <link rel="stylesheet" href="/static/style.css?v=cpu-demo-v3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=hf-card-v1">
   <script>window.SENTIMENT_API_BASE = window.SENTIMENT_API_BASE || '';</script>
-  <script src="/static/app.js?v=cpu-demo-v3" defer></script>
+  <script src="/static/app.js?v=hf-card-v1" defer></script>
 </head>
 <body>
   <a class="skip" href="#text">Skip to the article field</a>
   <main>
     <header class="top">
-      <p class="brand">Article sentiment<span>HHN · AI Operations · Winter semester 2026/27</span></p>
+      <p class="brand"><span class="brand-copy">Article sentiment<span>HHN · AI Operations · WiSe 2026/27</span></span></p>
       <p id="health" role="status">Checking the local model…</p>
     </header>
-    <section class="hero">
-      <p class="eyebrow">German · English · Japanese</p>
+    <section class="model-card">
+      <p class="eyebrow">Model card</p>
       <h1>Article sentiment</h1>
-      <p class="lede">Paste a full news article and read whether the model treats it as negative, neutral, or positive. The CPU demo is a small classifier. The research-selected Qwen LoRA model is separate, and it is the stronger of the two on the frozen test.</p>
+      <p class="model-id">article_minilm_v1</p>
+      <ul class="tags" aria-label="Model tags">
+        <li>text-classification</li>
+        <li>de</li>
+        <li>en</li>
+        <li>ja</li>
+        <li>cpu</li>
+        <li>minilm</li>
+      </ul>
+      <p class="lede">Classify a full news article as negative, neutral, or positive. The CPU demo is <span class="mono">article_minilm_v1</span>, frozen DE/EN macro-F1 0.5928. The research-selected model is Qwen LoRA, <span class="mono">article_qwen_lora_v1</span>, frozen DE/EN macro-F1 0.8218. It stays selectable when those weights are installed.</p>
     </section>
     <div class="tool-grid" id="analyse">
       <section class="panel" aria-labelledby="input-title">
-        <h2 id="input-title">Analyze one article</h2>
+        <h2 id="input-title">Inference</h2>
         <form id="predict-form">
           <div class="source-switch" role="radiogroup" aria-label="Input source">
             <label><input type="radio" name="source" value="text" checked> Paste text</label>
@@ -65,6 +77,13 @@
       </section>
       <section class="panel result" aria-labelledby="result-title" aria-live="polite">
         <p class="eyebrow">Result</p>
+        <div id="loading-state" class="loading-state" aria-hidden="true">
+          <span class="pulse"></span><span class="pulse"></span><span class="pulse"></span>
+          <p>Reading the article</p>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <p>No output yet. Paste an article and run Analyze.</p>
+        </div>
         <h2 id="result-title">Waiting for an article</h2>
         <p id="result-help">The class label, the three scores, the model, and the sentence view appear here.</p>
         <div id="prediction" hidden>
@@ -111,7 +130,7 @@
       <h2 id="how-title">How this works</h2>
       <div class="steps">
         <article class="card"><h3>1. One article</h3><p>Paste the text, give one public URL, or upload a .txt file. A .csv can score a few rows, one request at a time.</p></article>
-        <article class="card"><h3>2. A classifier, not a chat model</h3><p>The CPU demo is the project’s fine-tuned MiniLM. It encodes 128-token chunks, averages those vectors, and applies a linear head. It does not generate text. The loaded model stays in memory.</p></article>
+        <article class="card"><h3>2. A small classifier</h3><p>The CPU demo is the project’s fine-tuned MiniLM. It encodes 128-token chunks, averages those vectors, and applies a linear head. The loaded model stays in memory.</p></article>
         <article class="card"><h3>3. Read the scores, then the sentences</h3><p>The label is the highest of the three class scores. Sentence colours are extra predictions from the same model, at most 80 sentences. They do not explain individual words.</p></article>
       </div>
       <div class="score-cards">
