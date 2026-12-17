@@ -1,150 +1,239 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Article sentiment · Local model lab</title>
-  <link rel="stylesheet" href="/static/style.css?v=data-review-v1"><script src="/static/app.js?v=data-review-v1" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article sentiment · HHN AI Operations</title>
+  <link rel="stylesheet" href="/static/style.css?v=cpu-demo-v2">
+  <script src="/static/app.js?v=cpu-demo-v2" defer></script>
 </head>
 <body>
+  <a class="skip" href="#text">Skip to the article field</a>
   <main>
-    <header><div><p class="eyebrow">MEDIA MONITORING / LOCAL MODEL LAB</p><h1>Article sentiment</h1>
-      <p>Classify German, English or Japanese news. Inspect the evidence behind the model choice.</p></div>
-      <span id="health" role="status">Checking local model…</span></header>
-    <nav class="project-nav" aria-label="Project sections">
-      <a href="#analyse">Analyse</a><a href="#compare">Compare</a><a href="#development">Development</a><a href="/licenses">Data &amp; licences</a><a href="#reproduce">Reproduce</a>
-    </nav>
-    <div class="workspace" id="analyse">
+    <header class="top">
+      <p class="brand">Article sentiment<span>HHN · AI Operations · Winter semester 2026/27</span></p>
+      <p id="health" role="status">Checking the local model…</p>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">German · English · Japanese</p>
+      <h1>Article sentiment</h1>
+      <p class="lede">Paste a full news article and read whether the model treats it as negative, neutral, or positive. The CPU demo is a small classifier. The research-selected Qwen LoRA model is separate, and it is the stronger of the two on the frozen test.</p>
+    </section>
+    <div class="tool-grid" id="analyse">
       <section class="panel" aria-labelledby="input-title">
-        <h2 id="input-title">Try an article</h2>
+        <h2 id="input-title">Analyze one article</h2>
         <form id="predict-form">
-          <label for="model-choice">Model</label>
-          <select id="model-choice"><option value="">API default · full-article Qwen LoRA</option></select>
-          <p class="hint model-note">The selector groups the four full-article methods first. The default was selected on Train-only development. First use may take longer while local weights load.</p>
-          <p id="context-policy" class="hint">Full-article study: native DE/EN/JA archive texts with AI reference labels.</p>
-          <p class="licence-banner">Research demo: AI news classifiers and matched-task Qwen profiles are experimental; older classifiers use restricted training data. <a href="/licenses">Data &amp; licences</a> lists the sources and terms.</p>
-          <fieldset><legend>Input source</legend>
-            <label><input type="radio" name="source" value="text" checked> Text</label>
-            <label><input type="radio" name="source" value="url"> Article URL</label></fieldset>
-          <div id="text-input"><label for="text">Article text <span>DE / EN / JA · up to 20,000 characters</span></label>
-            <textarea id="text" rows="9" maxlength="20000" required placeholder="Paste the complete article text here…"></textarea>
-            <div class="examples"><span>Controls:</span><button type="button" data-example="negative">Negative · DE</button>
-              <button type="button" data-example="neutral">Neutral · EN</button><button type="button" data-example="positive">Positive · EN</button>
-              <button type="button" data-example="japanese">Negative · JA / 日本語</button></div>
-            <p class="hint">Synthetic controls, separate from the measured Test. <a href="/project/japanese">Japanese support and results</a>.</p>
+          <div class="source-switch" role="radiogroup" aria-label="Input source">
+            <label><input type="radio" name="source" value="text" checked> Paste text</label>
+            <label><input type="radio" name="source" value="url"> Article URL</label>
           </div>
-          <div id="url-input" hidden><label for="url">One public article URL</label>
+          <div id="text-input">
+            <label for="text">Article text <span>Up to 20,000 characters. Ctrl+Enter or Cmd+Enter also runs the analysis.</span></label>
+            <textarea id="text" maxlength="20000" required placeholder="Paste the article here…"></textarea>
+            <div class="field-row">
+              <p id="char-count">0 / 20,000</p>
+              <label class="file-label" for="article-file">Upload .txt or .csv</label>
+              <input id="article-file" type="file" accept=".txt,.csv,text/plain,text/csv">
+            </div>
+            <div class="examples">
+              <span>Examples</span>
+              <button type="button" data-example="negative">Negative · DE</button>
+              <button type="button" data-example="neutral">Neutral · EN</button>
+              <button type="button" data-example="positive">Positive · EN</button>
+              <button type="button" data-example="mixed">Mixed · EN</button>
+              <button type="button" data-example="japanese">Negative · JA</button>
+            </div>
+            <p class="hint">Short controls, separate from the measured test. A .txt file fills this box. A .csv file scores up to eight rows, using a column named text or the first column.</p>
+          </div>
+          <div id="url-input" hidden>
+            <label for="url">One public article URL</label>
             <input id="url" type="url" placeholder="https://…" disabled>
-            <p class="hint">The site must allow automated access. Private addresses and redirects are rejected.</p></div>
-          <button class="primary" id="submit" type="submit">Classify article</button>
-          <button class="secondary" id="highlight" type="button">Highlight sentence sentiment</button>
+            <p class="hint">The site must allow automated access. Private addresses and redirects are rejected. You can always paste the text instead.</p>
+          </div>
+          <details class="advanced">
+            <summary>Choose a model</summary>
+            <label for="model-choice">Model <span>Leave this on the API default unless you need another local artifact.</span></label>
+            <select id="model-choice"><option value="">API default · MiniLM CPU demo when installed</option></select>
+            <p id="context-policy" class="hint">MiniLM averages every 128-token chunk. Qwen rejects articles above 4,096 tokens and does not cut the middle.</p>
+          </details>
+          <button class="primary" id="submit" type="submit">Analyze</button>
           <p id="error" role="alert" hidden></p>
           <button id="paste-instead" type="button" class="secondary" hidden>Paste article text instead</button>
+          <p id="loaded-model" class="hint"></p>
         </form>
       </section>
       <section class="panel result" aria-labelledby="result-title" aria-live="polite">
-        <p class="eyebrow">LOCAL PREDICTION</p><h2 id="result-title">Ready for a text</h2>
-        <p id="result-help">Choose a control or enter your own article.</p>
+        <p class="eyebrow">Result</p>
+        <h2 id="result-title">Waiting for an article</h2>
+        <p id="result-help">The class label, the three scores, the model, and the sentence view appear here.</p>
         <div id="prediction" hidden>
-          <div id="score-bars"></div><p class="hint">Normalized model scores, not calibrated confidence. Review important decisions.</p>
+          <div id="polarity-meter" class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Polarity index">
+            <div class="meter-labels"><span>Negative</span><span>Neutral</span><span>Positive</span></div>
+            <div class="meter-track"><div id="polarity-marker"></div></div>
+          </div>
+          <p id="polarity-readout" class="fine"></p>
+          <div id="score-bars"></div>
+          <p class="fine">Class scores are normalized model outputs. They are not calibrated probabilities.</p>
+          <dl class="meta">
+            <div><dt>Model</dt><dd id="model-version"></dd></div>
+            <div><dt>What this model is</dt><dd id="model-note"></dd></div>
+            <div><dt>Language guess</dt><dd id="language-readout"></dd></div>
+            <div><dt>Time</dt><dd id="request-time"></dd></div>
+          </dl>
+          <ul id="published-live" class="published-live" aria-label="Frozen test scores"></ul>
           <blockquote id="excerpt" hidden></blockquote>
-          <dl><dt>Model version</dt><dd id="model-version"></dd><dt>Request time</dt><dd id="request-time"></dd></dl>
         </div>
-        <p id="loaded-model" class="hint"></p>
       </section>
     </div>
+    <section id="batch-panel" class="panel batch-panel" hidden aria-labelledby="batch-title">
+      <h2 id="batch-title">File rows</h2>
+      <p id="batch-summary"></p>
+      <div class="table-scroll">
+        <table>
+          <caption>One request per row, using the model selected above.</caption>
+          <thead><tr><th scope="col">Text</th><th scope="col">Label</th><th scope="col">Model time</th></tr></thead>
+          <tbody id="batch-rows"></tbody>
+        </table>
+      </div>
+    </section>
     <section id="sentence-section" class="panel sentence-section" aria-labelledby="sentence-title" hidden>
-      <p class="eyebrow">SENTENCE VIEW</p><h2 id="sentence-title">Read the sentiment in context</h2>
+      <p class="eyebrow">Sentences</p>
+      <h2 id="sentence-title">Most decisive sentences</h2>
       <p class="legend"><span class="negative">Negative</span><span class="neutral">Neutral</span><span class="positive">Positive</span></p>
-      <p class="hint">Each sentence is classified independently by the loaded local model. These are predictions, not word-level explanations. The full article can have a different label. Hover or focus a sentence for its scores.</p>
+      <p class="hint">Each sentence is classified on its own. The outline marks the three sentences with the highest class score. That is a confidence ranking, not a causal explanation, and the full article can have a different label.</p>
+      <ol id="decisive"></ol>
       <p id="highlight-limit" class="hint" hidden></p>
       <div id="highlighted-text" class="highlighted-text"></div>
-      <p id="sentence-scores" class="hint" aria-live="polite">Select a coloured sentence to inspect its scores.</p>
+      <p id="sentence-scores" class="hint" aria-live="polite">Select a coloured sentence to read its class scores.</p>
     </section>
-    <section class="panel evidence" id="compare" aria-labelledby="final-title">
-      <p class="eyebrow">FULL ARTICLES / ONE FROZEN FINAL TEST</p><h2 id="final-title">Four methods on the same complete articles</h2>
-      <p>All learned candidates use the same 240 Train articles. Model recipes and the Qwen LoRA choice were fixed using Train-only development before collecting this Test. German and English macro-F1 receive equal weight; Japanese is reported separately.</p>
-      <p id="final-status" role="status">Loading the full-article final comparison…</p>
-      <p><a href="/?model=article_qwen_lora_v1#analyse">Try the development-selected Qwen LoRA ↗</a> · <a href="/?model=article_minilm_v1#analyse">Try faster MiniLM ↗</a></p>
-      <div class="table-scroll"><table><caption id="final-caption">Project-reviewed references · confirmed 14 November 2026 · <a href="/project/data-review">Review record</a></caption><thead><tr><th scope="col">Method</th><th scope="col">DE/EN F1</th><th scope="col">95% interval</th><th scope="col">DE F1</th><th scope="col">EN F1</th><th scope="col">JA F1</th><th scope="col">Warm ms/article</th><th scope="col">Full MiB</th></tr></thead><tbody id="final-rows"></tbody></table></div>
-      <img id="final-chart" src="/comparison/full-article.svg" alt="Four frozen full-article candidates: equal-weight German/English macro-F1 with paired event-group bootstrap intervals and measured warm latency." loading="lazy">
-      <p id="final-interpretation" class="licence-banner"></p>
-      <p class="hint">Real source supply: 273 DE, 118 EN, 300 JA. No synthetic padding. Source, rights, ambiguous-label and related-event exclusions are preserved. One saved prediction per candidate and article. Intervals describe sampling uncertainty conditional on the fixed reference labels; they do not measure label correctness or unknown pretraining overlap. This is a restricted archive, not a guarantee for all publishers or sentence highlights.</p>
-      <p><a href="/comparison/full-article">Complete results JSON</a> · <a href="/project/final-report">Measured report</a> · <a href="/project/model-cards">Model cards</a> · <a href="/licenses">Licences</a></p>
+    <section class="explain" aria-labelledby="how-title">
+      <h2 id="how-title">How this works</h2>
+      <div class="steps">
+        <article class="card"><h3>1. One article</h3><p>Paste the text, give one public URL, or upload a .txt file. A .csv can score a few rows, one request at a time.</p></article>
+        <article class="card"><h3>2. A classifier, not a chat model</h3><p>The CPU demo is the project’s fine-tuned MiniLM. It encodes 128-token chunks, averages those vectors, and applies a linear head. It does not generate text. The loaded model stays in memory.</p></article>
+        <article class="card"><h3>3. Read the scores, then the sentences</h3><p>The label is the highest of the three class scores. Sentence colours are extra predictions from the same model, at most 80 sentences. They do not explain individual words.</p></article>
+      </div>
+      <div class="score-cards">
+        <article class="card">
+          <p class="eyebrow">CPU demo · default when installed</p>
+          <h3>MiniLM fine-tune</h3>
+          <p class="metric">0.5928</p>
+          <p>Equal-weight DE/EN macro-F1 on the frozen full-article test. German 0.4734, English 0.7122, Japanese 0.5655. About 241 MiB. The German score is below the frozen-encoder baseline, so the average is not an improvement in every language. If the fine-tuned folder is missing, a base-encoder prototype may load instead, and the result says so. Those scores are not the 0.5928 model.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Research-selected · still available</p>
+          <h3>Qwen LoRA</h3>
+          <p class="metric">0.8218</p>
+          <p>Same test, chosen before the test was collected. German 0.7612, English 0.8825, Japanese 0.8132. About 7.7 GiB plus a GPU. Select <code>article_qwen_lora_v1</code> or set <code>SENTIMENT_MODEL</code>. This change does not replace that model.</p>
+        </article>
+      </div>
     </section>
-    <section class="panel evidence" id="development" aria-labelledby="development-title">
-      <p class="eyebrow">FULL ARTICLES / DEVELOPMENT ONLY</p>
-      <h2 id="development-title">Development inside Train</h2>
-      <p>300 native DE/EN/JA articles were reviewed twice. After rights and overlap checks, 240 full articles entered three fixed training folds. The 24 core, quantity and context evaluations are complete, followed by three additional seed checks. The project owner has since checked and confirmed the reference data; <a href="/project/data-review">review record</a>.</p>
-      <p id="full-article-development-status" role="status">Loading full-article development results…</p>
-      <img id="full-article-development-chart" src="/comparison/full-article-development.svg" alt="Full-article training-only comparison: four core methods, nested MiniLM training quantities and chunk windows. Equal DE/EN macro-F1 from out-of-fold predictions; no final Test." loading="lazy">
-      <p class="hint">DE/EN is the primary metric; Japanese is separate. The small quantity curve has not saturated. These results do not establish an optimal data quantity or independent label accuracy. The frozen final Test is shown above; it did not change the selected recipe.</p>
-      <p><a href="/comparison/full-article-development">Saved development results</a> · <a href="/project/next-stage">Protocol and source review</a> · <a href="/project/progress">Current progress</a></p>
-      <details class="archive-group"><summary>Historical v5 development · short title/lead texts</summary>
-      <p>Four fixed Qwen conditions on the same three source-group folds: 12 CV runs in the historical short-news study. Few-shot examples came only from each fold's fit rows. These data and scores belong to that comparison group.</p>
-      <img id="llm-development-chart" src="/comparison/news-v5-development.svg" alt="Historical short-news Train-only development: financial prompt, matched news rubric, six examples and own LoRA, with three-fold SD." loading="lazy">
-      <p id="llm-cost" class="hint"></p>
-      </details>
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq-list">
+        <details>
+          <summary>What does neutral mean?</summary>
+          <p>Neutral means this classifier’s highest score was the neutral class. It does not mean the article is unimportant. A factual report of a plant closure can still be labelled neutral or negative depending on the wording the model was trained on.</p>
+        </details>
+        <details>
+          <summary>Are the percentages confidence?</summary>
+          <p>They are normalized class scores. They were not calibrated, so 80% is not a measured 80% chance. The polarity index is only a view of the positive score minus the negative score. Use the three bars together, and read the article when the decision matters.</p>
+        </details>
+        <details>
+          <summary>Why show two test scores?</summary>
+          <p>The demo model is lighter and less accurate than the model the project selected. MiniLM is fast enough for a CPU laptop. Qwen LoRA won the frozen comparison and needs the teammate’s GPU. Both numbers are from that one test of 691 articles, not a promise about every publisher.</p>
+        </details>
+        <details>
+          <summary>Can it handle sarcasm or mixed news?</summary>
+          <p>Not reliably. A sentence can praise one fact and criticise another. The article label hides that. The sentence view is there so the disagreement stays visible. It is still a model prediction.</p>
+        </details>
+        <details>
+          <summary>Which languages are supported?</summary>
+          <p>The study covers native German, English, and Japanese articles. The language line is a guess from script and function words. Japanese is detected from kana or, failing that, from a majority of CJK characters. Short text is often left unidentified.</p>
+        </details>
+        <details>
+          <summary>Where does the computation run?</summary>
+          <p>On the machine that started the API. Pasted text is not sent to a model host by this page. An article URL is fetched by the API, which still blocks private addresses, redirects, and pages that disallow automated access.</p>
+        </details>
+      </div>
     </section>
-    <section id="archive" aria-labelledby="archive-title">
-      <h2 id="archive-title">Project archive · separate comparison groups</h2>
-      <p>Data versions belong to one project. Each table uses its own common test; scores across these groups do not form a progress curve.</p>
-    <details class="archive-group"><summary>v5 · matched task · 692 Train / 227 short-text Test</summary>
-    <section class="panel evidence" id="historical-v5" aria-labelledby="llm-title">
-      <p class="eyebrow">MATCHED TASK / PROMPT, EXAMPLES AND OWN LLM FINE-TUNING</p><h2 id="llm-title">Compare methods on one shared test</h2>
-      <p>The previous LLM used a financial-news prompt while MiniLM learned our general-news labels. This follow-up compares the same Qwen weights with that original prompt, a matching news rubric, six Train-only examples and an own LoRA adapter. Supervised models use the same 692 training texts.</p>
-      <p id="llm-status" role="status">Loading the matched-task comparison…</p>
-      <p><a id="llm-try" href="/">Try the reported experimental choice ↗</a></p>
-      <div class="table-scroll"><table><caption>v5 data: same 692 Train · one 227-text DE/EN Test · SHA-256 starts 723673ee · Project-reviewed references</caption><thead><tr><th scope="col">Model / adaptation</th><th scope="col">Mean F1</th><th scope="col">DE F1</th><th scope="col">EN F1</th><th scope="col">Positive recall</th><th scope="col">ms/text</th><th scope="col">Full MiB</th></tr></thead><tbody id="llm-rows"></tbody></table></div>
-      <img id="llm-chart" src="/comparison/news-v5.svg" alt="Matched-task comparison on one new 227-item test: frozen MiniLM, fine-tuned MiniLM, LinearSVC and four Qwen adaptation conditions, with measured agreement latency and standalone size." loading="lazy">
-      <p id="llm-interpretation" class="licence-banner"></p>
-      <p class="hint">This is a new Test, despite also having 227 texts. Do not compare its numbers directly with the archived v4 Test. These historical results precede the project-owner review; short archive news and unknown pretraining overlap limit conclusions; compute and context policies differ. Historical profiles remain selectable; the current full-article default is documented above. <a href="/comparison/news-v5">Results JSON</a> · <a href="https://github.com/Rasvan-Teofil/ai-operations-projekt/blob/main/reports/llm_adaptation_v5/comparison.md">Measured report &amp; MLflow runs</a> · <a href="https://github.com/Rasvan-Teofil/ai-operations-projekt/blob/main/docs/llm-adaptation-v5.md">Why repeat this comparison?</a> · <a href="/licenses">Licences</a> · <a href="https://github.com/Rasvan-Teofil/ai-operations-projekt/blob/main/docs/data/README.md">Data &amp; original sources</a> · <a href="/project/data-review">Project review</a>.</p>
-    </section>
+    <details class="research">
+      <summary>Measured comparisons and archive</summary>
+      <section class="panel evidence" id="compare" aria-labelledby="final-title">
+        <p class="eyebrow">Full articles / one frozen final test</p>
+        <h2 id="final-title">Four methods on the same complete articles</h2>
+        <p>All learned candidates use the same 240 Train articles. Model recipes and the Qwen LoRA choice were fixed using Train-only development before collecting this Test. German and English macro-F1 receive equal weight; Japanese is reported separately.</p>
+        <p id="final-status" role="status">Loading the full-article final comparison…</p>
+        <p><a href="/?model=article_qwen_lora_v1#analyse">Use Qwen LoRA for the next article</a> · <a href="/?model=article_minilm_v1#analyse">Use the MiniLM CPU demo</a></p>
+        <div class="table-scroll"><table><caption>Project-reviewed references · confirmed 14 November 2026 · <a href="/project/data-review">Review record</a></caption><thead><tr><th scope="col">Method</th><th scope="col">DE/EN F1</th><th scope="col">95% interval</th><th scope="col">DE F1</th><th scope="col">EN F1</th><th scope="col">JA F1</th><th scope="col">Warm ms/article</th><th scope="col">Full MiB</th></tr></thead><tbody id="final-rows"></tbody></table></div>
+        <img id="final-chart" src="/comparison/full-article.svg" alt="Four frozen full-article candidates: equal-weight German/English macro-F1 with paired event-group bootstrap intervals and measured warm latency." loading="lazy">
+        <p id="final-interpretation" class="licence-banner"></p>
+        <p class="hint">Real source supply: 273 DE, 118 EN, 300 JA. No synthetic padding. Intervals describe sampling uncertainty conditional on the fixed reference labels. <a href="/comparison/full-article">Complete results JSON</a> · <a href="/project/final-report">Measured report</a> · <a href="/project/model-cards">Model cards</a> · <a href="/licenses">Licences</a></p>
+      </section>
+      <section class="panel evidence" id="development" aria-labelledby="development-title">
+        <p class="eyebrow">Full articles / development only</p>
+        <h2 id="development-title">Development inside Train</h2>
+        <p>300 native DE/EN/JA articles were reviewed twice. After rights and overlap checks, 240 full articles entered three fixed training folds. The project owner later confirmed the reference data; <a href="/project/data-review">review record</a>.</p>
+        <p id="full-article-development-status" role="status">Loading full-article development results…</p>
+        <img id="full-article-development-chart" src="/comparison/full-article-development.svg" alt="Full-article training-only comparison of four core methods and MiniLM context windows." loading="lazy">
+        <p class="hint">DE/EN is the primary metric; Japanese is separate. The frozen final Test did not change the selected Qwen recipe. <a href="/comparison/full-article-development">Saved development results</a> · <a href="/project/reproduction">Reproduction</a></p>
+        <details class="archive-group"><summary>Historical v5 development · short title and lead texts</summary>
+          <img id="llm-development-chart" src="/comparison/news-v5-development.svg" alt="Historical short-news Train-only development for four Qwen conditions." loading="lazy">
+          <p id="llm-cost" class="hint"></p>
+        </details>
+      </section>
+      <section id="archive" aria-labelledby="archive-title">
+        <h2 id="archive-title">Project archive · separate comparison groups</h2>
+        <p>Each table uses its own test. Scores across these groups are not a progress curve.</p>
+        <details class="archive-group"><summary>v5 · matched task · 692 Train / 227 short-text Test</summary>
+          <section class="panel evidence" id="historical-v5" aria-labelledby="llm-title">
+            <h2 id="llm-title">Compare methods on one shared test</h2>
+            <p id="llm-status" role="status">Loading the matched-task comparison…</p>
+            <p><a id="llm-try" href="/">Try the reported experimental choice</a></p>
+            <div class="table-scroll"><table><caption>v5 data: same 692 Train · one 227-text DE/EN Test</caption><thead><tr><th scope="col">Model / adaptation</th><th scope="col">Mean F1</th><th scope="col">DE F1</th><th scope="col">EN F1</th><th scope="col">Positive recall</th><th scope="col">ms/text</th><th scope="col">Full MiB</th></tr></thead><tbody id="llm-rows"></tbody></table></div>
+            <img id="llm-chart" src="/comparison/news-v5.svg" alt="Matched-task comparison on one 227-item test." loading="lazy">
+            <p id="llm-interpretation" class="licence-banner"></p>
+            <p class="hint"><a href="/comparison/news-v5">Results JSON</a> · <a href="/licenses">Licences</a></p>
+          </section>
+        </details>
+        <details class="archive-group"><summary>v4 · data expansion · 692 Train / 227 Test</summary>
+          <section class="panel evidence" aria-labelledby="expanded-title">
+            <h2 id="expanded-title">Does more training data help?</h2>
+            <p id="expanded-status" role="status">Loading the expanded comparison…</p>
+            <p><a href="/?model=minilm_bf16_news_v4#analyse">Try expanded MiniLM BF16</a></p>
+            <div class="table-scroll"><table><caption>One fresh Test · mean DE/EN macro-F1</caption><thead><tr><th scope="col">Model</th><th scope="col">Mean F1</th><th scope="col">DE F1</th><th scope="col">EN F1</th><th scope="col">Positive recall</th><th scope="col">ms/text</th><th scope="col">MiB</th></tr></thead><tbody id="expanded-rows"></tbody></table></div>
+            <img id="expanded-chart" src="/comparison/news-v4.svg" alt="Original and expanded training conditions on the same 227-item test." loading="lazy">
+            <p class="licence-banner">The expanded fine-tune improves from 0.6428 to 0.7591 mean F1 on this shared test. These historical results do not replace the full-article Qwen LoRA selection.</p>
+            <h3>Training-only learning curve</h3>
+            <img id="learning-chart" src="/comparison/news-v4-learning.svg" alt="Train-only three-fold learning curve for frozen and fine-tuned models." loading="lazy">
+            <p class="hint"><a href="/comparison/news-v4">Results JSON</a></p>
+          </section>
+        </details>
+        <details class="archive-group"><summary>v3 · initial news pilot · 244 Train / 49 Test</summary>
+          <section class="panel evidence" aria-labelledby="news-title">
+            <h2 id="news-title">Project-reviewed references</h2>
+            <p id="news-status" role="status">Loading the new recorded comparison…</p>
+            <div class="table-scroll"><table><caption>Agreement with AI reference labels · mean DE/EN macro-F1</caption><thead><tr><th scope="col">Model</th><th scope="col">Mean F1</th><th scope="col">DE F1</th><th scope="col">EN F1</th><th scope="col">ms/text</th><th scope="col">MiB</th></tr></thead><tbody id="news-rows"></tbody></table></div>
+            <img id="news-chart" src="/comparison/news-v3.svg" alt="Historical Wikinews pilot: agreement, latency and size." loading="lazy">
+            <p class="licence-banner">The fine-tune did not beat the frozen baseline in this pilot. Historical models retain their original non-commercial restrictions where those apply. <a href="/licenses">Licences</a></p>
+          </section>
+        </details>
+        <details class="archive-group"><summary>Historical SEntFiN comparison</summary>
+          <section class="panel evidence" aria-labelledby="evidence-title">
+            <h2 id="evidence-title">Historical default selection</h2>
+            <p id="selected-model" role="status">Loading recorded results…</p>
+            <div class="table-scroll"><table><caption>Fresh SEntFiN benchmark · 6 November 2026</caption><thead><tr><th scope="col">Model</th><th scope="col">EN macro-F1</th><th scope="col">DE-MT macro-F1</th><th scope="col">ms / text</th><th scope="col">MiB</th></tr></thead><tbody id="comparison-rows"></tbody></table></div>
+            <img id="comparison-chart" src="/comparison.svg" alt="Measured macro-F1, warm inference time and artifact size for MiniLM v2, LinearSVC v2 and local Qwen3 4B." loading="lazy">
+          </section>
+        </details>
+      </section>
+      <section class="panel evidence" id="reproduce" aria-labelledby="reproduce-title">
+        <h2 id="reproduce-title">Reproduce and inspect</h2>
+        <p><a href="/docs">API documentation</a> · <a href="/project/readme">Current README</a> · <a href="/project/reproduction">Full-article reproduction</a> · <a href="/licenses">Data and licences</a></p>
+        <p class="hint">Up to 20,000 characters. Qwen rejects inputs above 4,096 article tokens. MiniLM keeps every chunk. Sentence colours were not part of the article-level test score.</p>
+      </section>
     </details>
-    <details class="archive-group"><summary>v4 · data expansion · 692 Train / 227 Test</summary>
-    <section class="panel evidence" aria-labelledby="expanded-title">
-      <p class="eyebrow">DATA EXPANSION / 26 NEW MEASURED RUNS</p><h2 id="expanded-title">Does more training data help?</h2>
-      <p>692 training texts instead of 244, including 206 positive examples instead of 45. Original and expanded models see the same fresh 227 native German/English test texts. Reference labels: <strong>Project-reviewed references</strong>.</p>
-      <p id="expanded-status" role="status">Loading the expanded comparison…</p>
-      <p><a href="/?model=minilm_bf16_news_v4">Try expanded MiniLM BF16 ↗</a> · Select any model above for predictions and sentence highlighting.</p>
-      <div class="table-scroll"><table><caption>ONE fresh Test · mean DE/EN macro-F1 agreement · original vs expanded Train</caption><thead><tr><th scope="col">Model</th><th scope="col">Mean F1</th><th scope="col">DE F1</th><th scope="col">EN F1</th><th scope="col">Positive recall</th><th scope="col">ms/text</th><th scope="col">MiB</th></tr></thead><tbody id="expanded-rows"></tbody></table></div>
-      <img id="expanded-chart" src="/comparison/news-v4.svg" alt="Original244 and expanded692 training conditions compared on the same227-item test: measured agreement, inference latency and artifact size." loading="lazy">
-      <p class="licence-banner">The expanded fine-tune improves from 0.6428 to 0.7591 mean F1 on this shared test and beats the expanded frozen baseline (0.7350). Positive recall rises from 42.2% to 62.2%. FP32 and BF16 share one fit; BF16 is the faster, smaller deployment here. These experimental results do not automatically replace the Qwen default established by the earlier human-labelled English benchmark.</p>
-      <h3>Training-only learning curve</h3>
-      <p>18 separate GPU runs: three group folds × three nested data sizes × frozen baseline / own fine-tune. The largest fit subsets reach 0.7461 mean F1 for the fine-tune versus 0.7036 at the smallest size; the middle point is 0.7027. Error bars show variation across three folds. No Val or Test scores chose the final training recipe.</p>
-      <img id="learning-chart" src="/comparison/news-v4-learning.svg" alt="Train-only three-fold learning curve with nested data sizes: mean F1 and positive recall for frozen and fine-tuned models, with fold standard-deviation bars." loading="lazy">
-      <p class="hint">Data quantity and class/topic coverage both changed. These results use historical title+lead news and a small test; long articles and sentence-highlight accuracy are unmeasured. Old tests are preserved and their numbers are not joined to this curve. <a href="/comparison/news-v4">Results JSON</a> · <a href="https://github.com/Rasvan-Teofil/ai-operations-projekt/blob/main/reports/expanded_news_v4/comparison.md">Protocol, labels, source credits and MLflow run IDs</a> · <a href="/licenses">Licences</a>.</p>
-    </section>
-    </details>
-    <details class="archive-group"><summary>v3 · initial news pilot · 244 Train / 49 Test</summary>
-    <section class="panel evidence" aria-labelledby="news-title">
-      <p class="eyebrow">EARLIER 244-TRAIN PILOT / SEPARATE OLD TEST</p><h2 id="news-title">Project-reviewed references</h2>
-      <p>New native German and English Wikinews headlines with short leads: 244 training items, 49 held-out test items. References were originally created with AI assistance without candidate predictions and subsequently confirmed by the project owner. Val was unused.</p>
-      <p id="news-status" role="status">Loading the new recorded comparison…</p>
-      <div class="table-scroll"><table><caption>Agreement with AI reference labels · mean DE/EN macro-F1 · not human-gold accuracy</caption><thead><tr><th scope="col">Model</th><th scope="col">Mean F1</th><th scope="col">DE F1</th><th scope="col">EN F1</th><th scope="col">ms/text</th><th scope="col">MiB</th></tr></thead><tbody id="news-rows"></tbody></table></div>
-      <img id="news-chart" src="/comparison/news-v3.svg" alt="Historical Wikinews pilot: stored agreement, latency and size for four classifier artifacts and unchanged zero-shot Qwen." loading="lazy">
-      <p class="licence-banner">The fine-tune did not beat the frozen baseline in this pilot. All four trained classifiers missed the positive class on this small test. At that historical stage Qwen remained the default. Models can still be selected above; this pilot does not establish an improvement over the older versions.</p>
-      <p class="hint">Only 4 DE and 6 EN positive test items. The FP32 and BF16 variants share the same new fine-tuning; BF16 is a storage/serving derivation. Reference errors, archive bias and pretraining overlap remain possible. <a href="/comparison/news-v3">Results JSON</a> · <a href="https://github.com/Rasvan-Teofil/ai-operations-projekt/blob/main/reports/common_data_v3/comparison.md">Protocol, labels and MLflow run IDs</a>.</p>
-    </section>
-    </details>
-    <details class="archive-group"><summary>Historical SEntFiN comparison · native EN and translated DE</summary>
-    <section class="panel evidence" aria-labelledby="evidence-title">
-      <div class="evidence-header"><div><p class="eyebrow">EARLIER SENTFIN BENCHMARK</p><h2 id="evidence-title">Historical default selection</h2></div>
-        <a href="/docs">API documentation ↗</a></div>
-      <p>All three models see the same fresh 600 English headlines and their German translations. Native English macro-F1 selects the model; within 0.005, latency and size decide.</p>
-      <p id="selected-model" role="status">Loading recorded results…</p>
-      <div class="table-scroll"><table><caption>Fresh SEntFiN benchmark · 6 November 2026</caption><thead><tr><th scope="col">Model</th><th scope="col">EN macro-F1</th><th scope="col">DE-MT macro-F1</th><th scope="col">ms / text</th><th scope="col">MiB</th></tr></thead><tbody id="comparison-rows"></tbody></table></div>
-      <img id="comparison-chart" src="/comparison.svg" alt="Measured macro-F1, warm inference time and artifact size for MiniLM v2, LinearSVC v2 and local Qwen3 4B." loading="lazy">
-      <p class="hint">German is a translation transfer check, not native German gold. These are 600 independent headline pairs. General-news articles and public-corpus pretraining overlap remain unverified. Historical test scores use different data.</p>
-    </section>
-    </details>
-    </section>
-    <section class="panel evidence" id="reproduce" aria-labelledby="reproduce-title">
-      <h2 id="reproduce-title">Reproduce and inspect</h2>
-      <p>The API reads local artifacts. Historical data, labels and model versions have separate identifiers. The full-article training series uses fixed input hashes, reviewed event groups and three folds inside Train. The fresh final Test follows frozen candidate selection, with saved predictions and group-level uncertainty.</p>
-      <p><a href="/docs">API documentation</a> · <a href="/project/readme">Current README</a> · <a href="/project/archive">Historical commands and results</a> · <a href="/project/reproduction">Full-article reproduction</a> · <a href="/project/structure">Repository layout</a></p>
-      <p class="hint">Up to 20,000 characters. The full-article Qwen profiles reject inputs above 4,096 article tokens. MiniLM combines all chunks. Historical Qwen profiles can omit the middle. Sentence colours are separate predictions; their accuracy was not measured by the article Test. Local service reachability does not establish public availability.</p>
-    </section>
-    <footer>Inference runs on this machine using local weights. Article URLs still need internet access. <a href="/licenses">Data &amp; licences</a> · Health: <a href="/health">/health</a> · Results: <a href="/comparison/full-article">JSON</a></footer>
+    <footer>Inference uses local weights on this machine. Article URLs still need network access. <a href="/licenses">Data and licences</a> · <a href="/health">Health</a> · <a href="/docs">API docs</a></footer>
   </main>
 </body>
 </html>

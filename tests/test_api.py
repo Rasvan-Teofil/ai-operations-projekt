@@ -37,6 +37,11 @@ def test_text_and_health(client, text):
     assert set(d['scores']) == {'negative','neutral','positive'}
     assert sum(d['scores'].values()) == pytest.approx(1)
     assert d['model_version'] == 'test-local-v1'
+    assert d['latency_ms'] >= 0
+    assert d['model_role'] == 'serving_selection'
+    assert {row['model_id']: row['de_en_macro_f1'] for row in d['published_comparison']} == {
+        'article_minilm_v1': 0.5928, 'article_qwen_lora_v1': 0.8218}
+    assert '0.5928' in d['model_note'] and '0.8218' in d['model_note']
 
 
 @pytest.mark.parametrize('payload', [{}, {'text':'x','url':'https://example.com'},
@@ -170,6 +175,8 @@ def test_demo_and_static_assets_are_available_without_network(client):
         response = client.get(path)
         assert response.status_code == 200
         assert 'Article sentiment' in response.text
+        assert '0.5928' in response.text and '0.8218' in response.text
+        assert 'Analyze' in response.text
     assert client.get('/static/app.js').status_code == 200
     assert client.get('/static/style.css').status_code == 200
 
@@ -264,6 +271,7 @@ def test_serving_selection_loads_same_artifact_and_version(monkeypatch, tmp_path
     calls = []
     monkeypatch.setattr(api, 'MODELS', tmp_path)
     monkeypatch.delenv('SENTIMENT_ARTIFACT', raising=False)
+    monkeypatch.delenv('SENTIMENT_MODEL', raising=False)
     (tmp_path / 'selected.json').write_text(json.dumps({'model':'development/release', 'model_version':'historical'}))
     (tmp_path / 'serving_selected.json').write_text(json.dumps({'model':'local_llm', 'model_version':Stub.version}))
     def loader(path):
@@ -320,3 +328,74 @@ def test_optimizer_candidate_can_be_requested_without_replacing_default(client, 
     assert requested==['article_qwen_lora_optimizer_v1']
     assert client.get('/health').json()['model_version']==Stub.version
     assert client.post('/predict',json={'text':'The original default remains selected.'}).json()['model_version']==Stub.version
+
+
+def test_language_and_requested_model_are_reported(client):
+    german = client.post('/predict', json={'text': 'Das Unternehmen meldet einen Gewinneinbruch.'}).json()
+    english = client.post('/predict', json={'text': 'The company will publish its annual report on Tuesday.'}).json()
+    japanese = client.post('/predict', json={'text': '強い地震で多数の住宅が倒壊し、住民が負傷した。'}).json()
+    assert german['language'] == {'code': 'de', 'method': 'script-and-function-words'}
+    assert english['language']['code'] == 'en'
+    assert japanese['language']['code'] == 'ja'
+    health = client.get('/health').json()
+    assert health['cpu_demo_model'] == 'article_minilm_v1'
+    assert health['research_selected_model'] == 'article_qwen_lora_v1'
+    listed = client.get('/models').json()
+    assert listed['cpu_demo_default'] == 'article_minilm_v1'
+    assert listed['published_primary_scores']['article_qwen_lora_v1']['de_en_macro_f1'] == 0.8218
+
+
+def test_minilm_cpu_demo_precedes_serving_selection_but_stays_optional(monkeypatch, tmp_path):
+    import json
+    import src.serving
+    monkeypatch.setattr(api, 'MODELS', tmp_path)
+    monkeypatch.delenv('SENTIMENT_ARTIFACT', raising=False)
+    monkeypatch.delenv('SENTIMENT_MODEL', raising=False)
+    mini = tmp_path / 'next_stage' / 'final' / 'minilm128'
+    mini.mkdir(parents=True)
+    (mini / 'artifact.json').write_text('{}')
+    (tmp_path / 'serving_selected.json').write_text(json.dumps({'model': 'local_llm', 'model_version': 'qwen-selected'}))
+
+    class Marker:
+        def __init__(self, version):
+            self.version = version
+
+    def loader(path):
+        text = str(path)
+        if text.endswith('minilm128'):
+            return Marker('mini')
+        if text.endswith('local_llm'):
+            return Marker('qwen-selected')
+        if text.endswith('qwen-lora'):
+            return Marker('lora')
+        raise AssertionError(text)
+
+    monkeypatch.setattr(src.serving, 'load_artifact', loader)
+    assert api.load_predictor().version == 'mini'
+    monkeypatch.setenv('SENTIMENT_MODEL', 'serving')
+    assert api.load_predictor().version == 'qwen-selected'
+    monkeypatch.setenv('SENTIMENT_MODEL', 'article_qwen_lora_v1')
+    assert api.load_predictor().version == 'lora'
+    monkeypatch.delenv('SENTIMENT_MODEL')
+    mini.joinpath('artifact.json').unlink()
+    assert api.load_predictor().version == 'qwen-selected'
+
+
+def test_prototype_stand_in_loads_only_without_project_weights(monkeypatch, tmp_path):
+    import src.serving
+    monkeypatch.setattr(api, 'MODELS', tmp_path)
+    monkeypatch.delenv('SENTIMENT_ARTIFACT', raising=False)
+    monkeypatch.delenv('SENTIMENT_MODEL', raising=False)
+    base = tmp_path / 'minilm_base'
+    base.mkdir()
+    (base / 'config.json').write_text('{}')
+    (base / 'model.safetensors').write_bytes(b'not-weights')
+
+    class Prototype:
+        version = 'prototype-v'
+        role = 'prototype_stand_in'
+
+    monkeypatch.setattr('app.prototype_sentiment.PrototypeSentimentPredictor', lambda path: Prototype())
+    monkeypatch.setattr(src.serving, 'load_artifact', lambda path: (_ for _ in ()).throw(AssertionError('project loader')))
+    assert api.load_predictor().version == 'prototype-v'
+    assert api.load_predictor().role == 'prototype_stand_in'
