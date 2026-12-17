@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from app.language_guess import guess_language
@@ -170,6 +171,17 @@ def create_app(queue_timeout=None):
                 pass
         yield
     app = FastAPI(title='Article sentiment', lifespan=lifespan)
+    # Empty by default so local uvicorn behaviour stays the same. Set this on the
+    # Space when a browser on another origin (the Vercel site) calls it directly.
+    cors_origins = [item.strip() for item in os.getenv('SENTIMENT_CORS_ORIGINS', '').split(',') if item.strip()]
+    if cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=cors_origins,
+            allow_methods=['GET', 'POST', 'OPTIONS'],
+            allow_headers=['Content-Type', 'Accept'],
+            allow_credentials=False,
+        )
     app.state.predictor = None
     app.state.predictors = {}
     app.state.default_id = None

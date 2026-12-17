@@ -18,7 +18,8 @@ function link(parent, label, href) {
 
 async function showLicences() {
   try {
-    const response = await fetch('/licenses/inventory');
+    const base = String(window.SENTIMENT_API_BASE || '').replace(/\/$/, '');
+    const response = await fetch(base + '/licenses/inventory');
     if (!response.ok) throw new Error('Inventory unavailable');
     const inventory = await response.json();
     document.getElementById('review-date').textContent = `Reviewed ${inventory.reviewed_on} · record ${inventory.version}. Sources are pinned where available.`;
