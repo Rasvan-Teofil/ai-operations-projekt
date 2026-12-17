@@ -26,7 +26,7 @@ The README (lines 7, 9, 68, 112) stays the single place with live links.
 MLflow: see the current public link in the [README](../../README.md#mlflow) (temporary tunnel; experiment `<name>`, run `<run_id>`). Static fallback: committed JSON/CSV in this folder.
 ```
 
-For `docs/mlflow-presentation.md` use `../README.md#mlflow`. Adjust the anchor to the final README heading.
+For `docs/mlflow-presentation.md` use `../README.md#mlflow`. The anchor resolves: `docs/drafts/README.en-draft.md` has an explicit `<a id="mlflow"></a>` above `## Open MLflow` (17 Dec), independent of the heading text. Apply it together with the English README; the German README on `main` has no such anchor.
 
 ## Effect
 

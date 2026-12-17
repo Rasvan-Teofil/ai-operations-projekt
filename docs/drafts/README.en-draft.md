@@ -4,6 +4,8 @@ Prepared on daily-refinement on 2026-11-25, refreshed to d87f370 on 2026-11-30, 
 DEMO_PUBLIC_URL is a placeholder for the public demo address (temporary quick tunnel, same caveat as MLflow).
 MLFLOW_PUBLIC_URL is a placeholder for the public MLflow address. The current temporary
 quick-tunnel address changes on every restart; insert the then-valid (ideally stable) URL when applying.
+The explicit anchor id="mlflow" (added 2026-12-17) is the target of the pointer lines in docs/drafts/tunnel-link-pointer.md; keep it when renaming the heading.
+When applying, move docs/drafts/mlflow-static-fallback.md to docs/mlflow-static-fallback.md and fix that link.
 To apply: copy this file over README.md on main and delete this comment.
 Links are unchanged; several linked docs are still German (see docs/translation-checklist.md).
 -->
@@ -115,6 +117,8 @@ Full-article Qwen rejects inputs over 4096 article tokens and does not cut anyth
 
 Model-independent URL fetching with `full-article-v5`, without silent character truncation. Private addresses, redirects, robots disallows and detected login/paywall pages stay blocked. 422/403/502/503 and optional `X-Article-Error` diagnostics are kept. Broken or changed publisher layouts can still fail; pasting the text is always possible.
 
+<a id="mlflow"></a>
+
 ## Open MLflow
 
 **[Public original view · no local install](MLFLOW_PUBLIC_URL/#/experiments)** · [New model run](MLFLOW_PUBLIC_URL/#/experiments/3/runs/5230309ca351479980869ef61fc239f0) · [Scope and availability](docs/mlflow-presentation.md).
@@ -124,6 +128,8 @@ The following links also open the local original instance:
 - **[MLflow home](http://127.0.0.1:5000/)**.
 - [32-fit optimizer study · experiment 2](http://127.0.0.1:5000/#/experiments/2).
 - **[New model run · optimizer candidate](http://127.0.0.1:5000/#/experiments/3/runs/5230309ca351479980869ef61fc239f0)** · [all candidate runs · experiment 3](http://127.0.0.1:5000/#/experiments/3).
+
+**If the public link is down** (temporary tunnel, tower off): all MLflow run IDs, parameters and metrics are also committed as JSON in the report folders. See the [static fallback table](docs/drafts/mlflow-static-fallback.md) for experiments 1 to 5 and the run ID of the selected model (`5230309ca351479980869ef61fc239f0`).
 
 These links open the local MLflow instance. `127.0.0.1` always means the
 machine the browser runs on. GitHub hosts neither MLflow nor its local
