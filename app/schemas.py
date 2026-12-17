@@ -33,12 +33,32 @@ class Scores(BaseModel):
     positive: float
 
 
+class LanguageGuess(BaseModel):
+    code: Literal['de', 'en', 'ja', 'und']
+    method: Literal['script-and-function-words']
+
+
+class PublishedScore(BaseModel):
+    model_id: str
+    name: str
+    role: Literal['cpu_demo', 'research_selected']
+    de_en_macro_f1: float
+    active: bool
+
+
 class Prediction(BaseModel):
     label: Literal['negative','neutral','positive']
     scores: Scores
     model_version: str
     scraped_excerpt: str | None = None
     input_policy: str | None = None
+    model_id: str | None = None
+    model_name: str | None = None
+    model_role: Literal['cpu_demo', 'research_selected', 'prototype_stand_in', 'serving_selection', 'requested'] | None = None
+    model_note: str | None = None
+    latency_ms: float | None = None
+    language: LanguageGuess | None = None
+    published_comparison: list[PublishedScore] | None = None
 
 
 class Highlight(BaseModel):
@@ -47,6 +67,7 @@ class Highlight(BaseModel):
     text: str
     label: Literal['negative', 'neutral', 'positive']
     scores: Scores
+    influence: float | None = None
 
 
 class Analysis(Prediction):

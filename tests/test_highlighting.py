@@ -59,6 +59,7 @@ def test_analysis_retains_original_and_classifies_each_sentence(client):
     for row in data['sentences']:
         assert text[row['start']:row['end']] == row['text']
         assert set(row['scores']) == {'negative', 'neutral', 'positive'}
+        assert row['influence'] == pytest.approx(0.9)
     assert data['model_version'] == 'sentence-test-v1'
 
 
