@@ -121,7 +121,7 @@ Full-article Qwen rejects more than 4096 article tokens and does not cut the mid
 
 On the recorded RTX 5060 Ti comparison, warm MiniLM inference was 3.66 ms/article with loading excluded. On this CPU-only check (PyTorch 2.16 CPU, 4 threads, model already loaded), `/predict` reported a median model time of 7.2 ms for a one-sentence German item, 63 ms for a 564-word article, and 190 ms for an 1,880-word article. Those timings use the pinned base encoder because the fine-tuned checkpoint is not in Git. The fine-tune adds a linear head on the same 128-token chunks, so its CPU cost should be close to this. It is a compute figure, not a new quality score.
 
-Free hosting for the same CPU path is described in [deploy/README.md](deploy/README.md): the page on Vercel, the API in a Hugging Face Docker Space. That setup does not replace this local command or the research-selected Qwen LoRA model.
+Free hosting for the same CPU path is described in [deploy/README.md](deploy/README.md): the page on Vercel, the API in a Hugging Face Docker Space. That setup does not replace this local command or the research-selected Qwen LoRA model. A CPU retrain of the MiniLM artifact, for a machine that does not have the original weights, is in [docs/cpu-minilm-retrain.md](docs/cpu-minilm-retrain.md).
 
 Modellunabhängiger URL-Abruf mit `full-article-v5`, ohne stille Zeichenkürzung. Private Adressen, Redirects, robots-Verbote und erkannte Login-/Sperrseiten bleiben blockiert. 422/403/502/503 und optionale `X-Article-Error`-Diagnosen bleiben erhalten. Fehlerhafte/veränderte Verlagslayouts können weiterhin scheitern; Textpaste bleibt möglich.
 
