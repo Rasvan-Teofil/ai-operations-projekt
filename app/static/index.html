@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=hf-card-v1">
+  <link rel="stylesheet" href="/static/style.css?v=hf-card-v2">
   <script>window.SENTIMENT_API_BASE = window.SENTIMENT_API_BASE || '';</script>
   <script src="/static/app.js?v=hf-card-v1" defer></script>
 </head>
@@ -19,18 +19,25 @@
       <p id="health" role="status">Checking the local model…</p>
     </header>
     <section class="model-card">
-      <p class="eyebrow">Model card</p>
-      <h1>Article sentiment</h1>
-      <p class="model-id">article_minilm_v1</p>
-      <ul class="tags" aria-label="Model tags">
-        <li>text-classification</li>
-        <li>de</li>
-        <li>en</li>
-        <li>ja</li>
-        <li>cpu</li>
-        <li>minilm</li>
-      </ul>
-      <p class="lede">Classify a full news article as negative, neutral, or positive. The CPU demo is <span class="mono">article_minilm_v1</span>, frozen DE/EN macro-F1 0.5928. The research-selected model is Qwen LoRA, <span class="mono">article_qwen_lora_v1</span>, frozen DE/EN macro-F1 0.8218. It stays selectable when those weights are installed.</p>
+      <div class="model-copy">
+        <p class="eyebrow">Model card</p>
+        <h1>Article sentiment</h1>
+        <p class="model-id">article_minilm_v1</p>
+        <ul class="tags" aria-label="Model tags">
+          <li>text-classification</li>
+          <li>de</li>
+          <li>en</li>
+          <li>ja</li>
+          <li>cpu</li>
+          <li>minilm</li>
+        </ul>
+        <p class="lede">Classify a full news article as negative, neutral, or positive. The CPU demo is <span class="mono">article_minilm_v1</span>, frozen DE/EN macro-F1 0.5928. The research-selected model is Qwen LoRA, <span class="mono">article_qwen_lora_v1</span>, frozen DE/EN macro-F1 0.8218. It stays selectable when those weights are installed.</p>
+      </div>
+      <aside class="demo-qr">
+        <img src="/static/demo-qr.svg" width="180" height="180" alt="QR code for https://ai-operations-projekt-vercel.vercel.app/">
+        <a href="https://ai-operations-projekt-vercel.vercel.app/">ai-operations-projekt-vercel.vercel.app</a>
+        <p>Scan to try it</p>
+      </aside>
     </section>
     <div class="tool-grid" id="analyse">
       <section class="panel" aria-labelledby="input-title">
