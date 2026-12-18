@@ -2,6 +2,8 @@
 
 # Public Hosting Without the Tower
 
+**Update (17 Dec 2026):** a separate, optional hosting path now lives in [deploy/README.md](../deploy/README.md) and is live at https://ai-operations-projekt-vercel.vercel.app/. It serves the CPU MiniLM demo (`article_minilm_v1`) on a free Hugging Face Docker Space and Vercel. It does not change the frozen measurements, and Qwen LoRA remains the research-selected model. The notes below are the earlier hosting review.
+
 **As of 12 November 2026. Budget: €0. No public deployment URL yet.**
 
 The goal is a public web page for lecturers and other visitors. A browser

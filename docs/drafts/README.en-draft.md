@@ -1,7 +1,7 @@
 <!--
-English draft of main's README.md (main @ d87f370, 26 Nov 2026 state).
-Prepared on daily-refinement on 2026-11-25, refreshed to d87f370 on 2026-11-30, live-demo link from 854929c added on 2026-12-11. Not yet applied to main.
-DEMO_PUBLIC_URL is a placeholder for the public demo address (temporary quick tunnel, same caveat as MLflow).
+English draft of main's README.md (synced to main @ 3b68b67, 17 Dec 2026 state).
+Prepared on daily-refinement on 2026-11-25, refreshed to d87f370 (30 Nov), 854929c (11 Dec), and 3b68b67 (18 Dec). Not yet applied to main.
+Live frontend URL points to the permanent Vercel + Hugging Face Space CPU MiniLM demo (https://ai-operations-projekt-vercel.vercel.app/).
 MLFLOW_PUBLIC_URL is a placeholder for the public MLflow address. The current temporary
 quick-tunnel address changes on every restart; insert the then-valid (ideally stable) URL when applying.
 The explicit anchor id="mlflow" (added 2026-12-17) is the target of the pointer lines in docs/drafts/tunnel-link-pointer.md; keep it when renaming the heading.
@@ -17,11 +17,11 @@ Media monitoring for native German, English and Japanese news: classify a full t
 
 **[Open MLflow publicly](MLFLOW_PUBLIC_URL/#/experiments)** · [Access and scope](docs/mlflow-presentation.md). The tower machine must keep running for this temporary access.
 
-**Quick links:** **[Live frontend](DEMO_PUBLIC_URL)** · [Application on the tower](http://127.0.0.1:8000/) · [FastAPI docs](http://127.0.0.1:8000/docs) · **[MLflow and model history](#open-mlflow)**
+**Quick links:** **[Live frontend (Vercel + HF Space, CPU MiniLM)](https://ai-operations-projekt-vercel.vercel.app/)** · [Local app](http://127.0.0.1:8000/) · [FastAPI docs](http://127.0.0.1:8000/docs) · **[MLflow and model history](#mlflow)**
 
 ## Status · 14 November 2026
 
-The full-article study is complete: 27 train-internal development evaluations, four fits on the same 240 train articles and one shared fresh test set with **691 articles: DE 273, EN 118, JA 300**. Qwen LoRA was selected before the test set was collected and is now the local API default.
+The full-article study is complete: 27 train-internal development evaluations, four fits on the same 240 train articles and one shared fresh test set with **691 articles: DE 273, EN 118, JA 300**. Qwen LoRA was selected before the test set was collected and remains the research-selected model. The local API CPU demo default is MiniLM (`article_minilm_v1`) whenever that artifact is present locally.
 
 **References reviewed by the project team**: the project lead reviewed the created or classified data and confirmed it on 14 November 2026. The original AI-assisted annotation and the later review are documented separately in the [review record](docs/data/project-review.md). The headline metric weights DE and EN macro-F1 equally; JA is reported separately. The English test set was not artificially padded.
 
@@ -69,15 +69,13 @@ No branch switch is needed for the presentation.
 
 **Additional development study completed:** [32 Qwen LoRA fits on clipping, AdamW weight decay, learning rate and warmup](reports/optimizer_ablation/README.md). On the original fold 0, averaged over the studied parameter range, the clipping effect was +1.75 F1 percentage points; language, seed and interaction effects are in the [final interpretation](reports/optimizer_ablation/interpretation-v1.md). All 32 fits and MLflow records are verified. The final test evaluation and serving selection stay unchanged.
 
-**New candidate version:** [Qwen LoRA from the optimizer ablation](reports/optimizer_candidate/README.md), a fresh fit on all 240 train articles with clipping 1.0, learning rate 0.00005, no warmup and no weight decay. Optional API alias `article_qwen_lora_optimizer_v1`; own model ID and MLflow history. An independent quality comparison is still pending. The existing API default model stays selected.
+**New candidate version:** [Qwen LoRA from the optimizer ablation](reports/optimizer_candidate/README.md), a fresh fit on all 240 train articles with clipping 1.0, learning rate 0.00005, no warmup and no weight decay. Optional API alias `article_qwen_lora_optimizer_v1`; own model ID and MLflow history. An independent quality comparison is still pending. This candidate replaces neither the research-selected Qwen LoRA model nor the CPU demo default MiniLM.
 
 **Extended validation completed:** [27 paired evaluations over three folds and three seeds](reports/optimizer_validation/README.md). The new recipe reaches a mean DE/EN OOF score of **0.7310 vs. 0.7483** for the existing recipe (−1.73 F1 percentage points). Clipping alone in the new recipe gives −0.61 points; the conditional 95% interval includes zero. **No supported advantage; the existing API default stays selected.** All 27 records and the 2000 group bootstrap draws were recomputed separately. No new final test evaluation.
 
 **Clipping comparison completed:** [30 complete pairs / 60 distinct fits](reports/clipping_control/README.md), including seven new no-clipping counterpart runs and 53 exactly matching existing fits. Within each pair only the clipping setting differs. On the mean DE/EN OOF headline score, with minus without clipping gives **+0.32 F1 percentage points [−2.13; +2.61]** for the existing recipe and **−0.61 [−3.43; +1.75]** for the new recipe. Both conditional 95% intervals include zero: **no robust positive quality evidence for clipping, no model change.** All 60 fits and both group bootstrap analyses were recomputed independently. [Evidence in MLflow · experiment 5](MLFLOW_PUBLIC_URL/#/experiments/5).
 
-**Public application:** [Live demo on the QNN tower](DEMO_PUBLIC_URL) with MiniLM on CPU. The demo is reachable while the tower and its Cloudflare tunnel are running. [MLflow is publicly reachable](docs/mlflow-presentation.md) and shows the local original instance directly.
-Free hosting without the tower machine is a separate, still open deployment task; a GitHub
-Page alone does not run the model. [Hosting status and free options](docs/public-hosting.md).
+**Public application:** [Live frontend on Vercel + Hugging Face Space](https://ai-operations-projekt-vercel.vercel.app/) running the fine-tuned CPU MiniLM (`article_minilm_v1`, 0.5928 DE/EN macro-F1; lighter than the research-selected Qwen LoRA at 0.8218, no tower needed; see [deploy/README.md](deploy/README.md)). [MLflow is publicly reachable](docs/mlflow-presentation.md) via a temporary tunnel while the tower is running. [Earlier hosting review](docs/public-hosting.md).
 
 ## What follows from this
 
@@ -97,15 +95,23 @@ Four candidates × 691 successful stored test predictions, no second test pass f
 
 ## Run locally
 
-Python 3.12 with an existing CUDA PyTorch environment; raw data, weights and the MLflow database are git-ignored and live outside Git. A fresh clone first contains evidence and code only. Starting the API trains nothing and downloads no weights.
+The API default is the CPU demo: the full-article MiniLM fine-tune (`article_minilm_v1`) when `models/next_stage/final/minilm128` is on disk. On the frozen test its equal-weight DE/EN macro-F1 is **0.5928** (DE 0.4734, EN 0.7122, JA 0.5655). It encodes every 128-token chunk, averages those vectors, and scores `negative`, `neutral`, and `positive` with a linear head. It does not generate text. The process keeps the loaded weights in memory.
+
+Qwen3-4B-Instruct-2507 + LoRA (`article_qwen_lora_v1`) remains the research-selected model (DE/EN macro-F1 **0.8218** on the same test). It needs the local CUDA weights. Request it with `?model=article_qwen_lora_v1` or `SENTIMENT_MODEL=article_qwen_lora_v1`. `SENTIMENT_MODEL=serving` restores `models/serving_selected.json`. `SENTIMENT_ARTIFACT` still selects one artifact directory. If the MiniLM folder is missing and that serving file exists, the API keeps the serving file, so an existing GPU checkout does not switch until the MiniLM artifact is copied in.
+
+Python 3.11, from the repository root. Install PyTorch from the CPU index on a laptop. Do not add that CPU build to `requirements.txt`; the training machine keeps its CUDA install.
 
 ```bash
-source .venv/bin/activate
-nvidia-smi
-HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+py -3.11 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+py -3.11 -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Check for an existing listener and do not start a second service. [Local app](http://127.0.0.1:8000/) · [API docs](http://127.0.0.1:8000/docs) · [MLflow](http://127.0.0.1:5000/). The `127.0.0.1` links are local; public MLflow access is described in the next section.
+On Linux or macOS, create the environment with `python3.11 -m venv .venv`, activate it with `source .venv/bin/activate`, then run `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000`. Open http://127.0.0.1:8000/ . Startup does not train and does not download weights. Use one worker so the model is not loaded twice. For CPU retraining of MiniLM see [docs/cpu-minilm-retrain.md](docs/cpu-minilm-retrain.md); for free public hosting on Vercel and Hugging Face Spaces see [deploy/README.md](deploy/README.md).
+
+Weights are gitignored. Copy `models/next_stage/final/minilm128` (encoder, tokenizer, `head.pt`, `artifact.json`) from the machine that trained it. If neither that folder nor a serving-selection file is present, the API can load the pinned base encoder from `models/minilm_base` and score it against three class prototypes. That fallback is not the evaluated fine-tune; the page says so.
 
 ```bash
 curl -s http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{"text":"Das Unternehmen meldet einen Gewinneinbruch."}'

@@ -36,6 +36,7 @@ ai-operations-projekt/
 ├── docs/                     # Methods, reproduction, demo path and archive
 ├── licenses/                 # Inventory, exact licence texts and attribution
 ├── scripts/                  # Maintenance tools, no model implementations
+├── deploy/                   # Optional free hosting (Vercel + HF Space); not a study
 └── .github/                  # CI and review template
 ```
 
@@ -76,6 +77,8 @@ All moves are listed with byte hashes in the
 [storage record](../reports/next_stage/repository-reorganization-v1.json).
 
 ## Maintenance
+
+`deploy/` is an allowlisted add-on for the free Vercel and Hugging Face demo. It is not part of the lecture study layout, and nothing from `app/`, `src/`, `reports/`, or `tests/` was moved into it.
 
 Before a commit, run `python scripts/check_layout.py` and the relevant tests.
 For a new study, create a new namespace under code, reports, local data and
